@@ -59,7 +59,7 @@ export const personalInfo: PersonalInfo = {
     email: "hnminh.work@gmail.com",
     phone: "0814553357",
     avatar: "/avatar.jpg",
-    aboutImage: "/avatar-alt.jpg",
+    aboutImage: "/avatar-about.webp",
     bio: "Computer Science graduate from Fulbright University Vietnam with hands-on experience building full-stack web applications, real-time systems, and AI agent workflows using React, Next.js, TypeScript, Node.js, and Python. Experienced in designing REST and WebSocket APIs, relational and NoSQL data models, spatial-indexed canvas interfaces, and automated test suites with Jest, Vitest, Playwright, and Pytest.",
     stats: {
         yearsExperience: 6,

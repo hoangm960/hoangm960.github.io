@@ -1,4 +1,4 @@
-import { PortfolioLayout } from "@/components/PortfolioLayout";
+import { Portfolio } from "@/components/Portfolio";
 import {
     personalInfo,
     projects,
@@ -8,7 +8,7 @@ import {
 
 export default function Home() {
     return (
-        <PortfolioLayout
+        <Portfolio
             personalInfo={personalInfo}
             projects={projects}
             skillCategories={skillCategories}
