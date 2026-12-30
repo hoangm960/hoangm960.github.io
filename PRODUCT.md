@@ -23,7 +23,7 @@ A developer who ships working systems across the stack and across domains: brows
 - Static Next.js 16 export (`output: "export"`) with React 19, TypeScript, and Tailwind CSS 4. No backend, database, or CMS is wired in this repository.
 - All content lives in `src/lib/data.ts`.
 - Contact must be direct email with copy-to-clipboard plus GitHub and LinkedIn links. The old contact form faked a successful send and must not survive.
-- Six of the twelve projects include images, and three have live public demos (Drawft, Unmixer, Trivia Scoring). Trivia Scoring needs a team login; Drawft and Unmixer run without accounts.
+- Eight of the twelve projects include real images or captures, and three have live public demos (Drawft, Unmixer, Trivia Scoring). Trivia Scoring needs a team login; Drawft and Unmixer run without accounts. The remaining four projects use clearly labelled factual diagrams rather than invented screenshots.
 - The phone number in the data file is not to be displayed unless explicitly requested.
 
 ## Capabilities and Constraints
@@ -43,7 +43,7 @@ No formal brand system. The public name is Hoang Nhat Minh, the role is Full-sta
 
 - `src/lib/data.ts`: personal info, twelve project records, skill groups, and social links.
 - `public/avatar.jpg`, `public/avatar-alt.jpg`: personal photos.
-- `public/projects/`: real project photos and screenshots for Astrea, EQ Hand, Fire Detection, S.E.A, Smart Security System, Terminal Emulator, and Trivia Scoring. Drawft, Email Agent, Snuggle, Onion, Unmixer, and one other have no local project image.
+- `public/projects/`: real project photos and screenshots for Astrea, EQ Hand, Fire Detection, S.E.A, Smart Security System, Terminal Emulator, and Trivia Scoring; Drawft ships a real canvas capture (`drawft-canvas.webp`). Email Agent, Snuggle, Onion, and Unmixer have no artifact and use clearly labelled factual SVG diagrams.
 - Live demos: `https://hoangm960.github.io/drawft/`, `https://unmixer.onrender.com`, `https://trivia-scoring.web.app`.
 - Not present: testimonials, employer logos, client logos, or case studies beyond the project records. Do not invent them.
 

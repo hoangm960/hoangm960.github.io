@@ -83,6 +83,16 @@ components:
     textColor: "{colors.paper}"
     rounded: "{rounded.none}"
     padding: "10px 16px"
+  button-read-notes:
+    backgroundColor: "{colors.blue}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.none}"
+    padding: "10px 16px"
+  button-back:
+    backgroundColor: "{colors.paper-bright}"
+    textColor: "{colors.blue}"
+    rounded: "{rounded.none}"
+    padding: "8px 14px"
   link-display:
     backgroundColor: "transparent"
     textColor: "{colors.blue}"
@@ -128,6 +138,16 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.none}"
     padding: "0px"
+  notes-sheet:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "20px"
+  stage-flip:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "0px"
 ---
 
 # Design System: Minh Hoang Portfolio
@@ -138,7 +158,7 @@ components:
 
 The portfolio is set as a working two-ink Risograph job: fluoro pink, federal blue, and sunflower overprinted on warm paper stock, with every control printed as ink rather than rendered as UI chrome. It refuses the dark rounded-card dashboard and the tidy thumbnail grid alike. The ground is a fine two-tone dot grid on Warm Stock Paper, layered with halftone screens and press grain; structure comes from hard blue keylines, ruled index rows, and pasted plates with visible misregistration. Anton condensed capitals shout the project name, Archivo carries the reading, and Courier Prime types the folios, tags, and controls like a job ticket.
 
-The page is an experience-first workbench: within one viewport the left rail introduces Minh, the center stage shows Drawft as a real artifact with its proof, and the right column lists all twelve projects as a printed contents table. Selecting a project re-registers the cover plate with a 240ms offset shift, swaps the title with a 220ms ink-swap, and books the active index row in sunflower. Below the stage, Notes reads like a job sheet with a sunflower fact-sheet sticker, Skills is set as plain ruled groups without ratings, and Contact is a sunflower flood with a clipboard block and a pasted portrait. The shipped build removed the hero masthead strip and all section kicker rows from the earlier direction draft: headings begin their blocks directly, and role, domain, and count metadata moved into chips and margin folios. The build wins wherever it diverges from the surface brief.
+The page is an experience-first workbench: within one viewport the left rail introduces Minh, the center stage shows Drawft as a real artifact with its proof, and the right column lists all twelve projects as a printed contents table. Selecting a project re-registers the cover plate with a 240ms offset shift, swaps the title with a 220ms ink-swap, and books the active index row in sunflower. The stage is a two-sided printed sheet: the "Read the notes" button flips the whole center card 180° around Y over 520ms to the project Notes job sheet — lead, build bullets, and a sunflower fact-sheet sticker — and Back returns; changing project while Notes is open flips straight back to the new cover. Skills follows the work area as a full-bleed band of plain ruled groups without ratings, then Contact is a sunflower flood with a clipboard block and a pasted portrait, then the blue footer. The shipped build removed the hero masthead strip and all section kicker rows from the earlier direction draft: headings begin their blocks directly, and role, domain, and count metadata moved into chips and margin folios. The build wins wherever it diverges from the surface brief.
 
 **Key Characteristics:**
 - Warm paper ground (#fff6e8) with a two-tone dot grid, halftone screens, and press grain.
@@ -146,7 +166,7 @@ The page is an experience-first workbench: within one viewport the left rail int
 - Anton condensed capitals for display, Archivo for prose, Courier Prime for labels, folios, and controls.
 - A 206px / fluid / 288px three-column frame at xl (1280px+) with sticky rail and index; one column below.
 - 0px-radius paper rectangles, 1.5–3px blue keylines, and 0-blur register shadows on printed blocks.
-- Work-first stage: cover plate with offset pink and blue layers, ruled filterable index with sunflower selection, and a fact sheet in Notes.
+- Work-first flip stage: cover plate with offset pink and blue layers on the front, Notes job sheet with fact sheet on the back, and a ruled filterable index with sunflower selection.
 
 ## Colors
 
@@ -197,31 +217,33 @@ A warm-stock palette of three spot inks plus a contrast companion: federal blue 
 
 ## Layout
 
-The shell is centered at a 1600px maximum width. At xl (1280px and up) it is a three-column grid of `206px minmax(0,1fr) 288px` with a full-height sticky left rail (border-right 3px blue, padding 22px 28px) and a full-height sticky right index (border-left 3px blue, padding 26px 22px 18px, own vertical scroll). The center stage is at least one viewport tall and splits internally at xl into `minmax(0,1fr) 216px` with a 24px gutter: cover plate on the left, proof cards stacked on the right. Below xl everything is one column: a mobile header (brand, nav, and a 9.5px Courier role/location strip, border-bottom 3px blue), then the stage, then the index below the stage (border-top 3px blue), then full-width Notes, Skills, Contact, and footer.
+The shell is centered at a 1600px maximum width. At xl (1280px and up) it is a three-column grid of `206px minmax(0,1fr) 288px` with a full-height sticky left rail (border-right 3px blue, padding 22px 28px) and a full-height sticky right index (border-left 3px blue, padding 26px 22px 18px, own vertical scroll). The center stage is at least one viewport tall and splits internally at xl into `minmax(0,1fr) 216px` with a 24px gutter: cover plate on the left, proof cards stacked on the right. It is a two-face 3D card: the WorkStage cover is the front and the Notes job sheet is the back. The active face sits in normal flow so the stage height always matches the visible face; the inactive face is absolutely positioned at the top, `inert`, `aria-hidden`, `pointer-events: none`, and clipped by the stage's `overflow: clip`. At xl both faces are at least one viewport tall; below xl each face takes its natural height. Below xl everything is one column: a mobile header (brand, nav, and a 9.5px Courier role/location strip, border-bottom 3px blue), then the stage, then the index below the stage (border-top 3px blue), then full-width Skills, Contact, and footer.
 
-Notes and Skills are full-bleed bands with a 3px blue top rule and an inner 1600px frame that reuses the same 206px / 1fr / 288px column geometry at xl. The 206px margin holds an aria-hidden rotated section name ("Notes", "Skills") in 34px Anton berry, right-aligned; the 288px margin holds a 10px Courier bold blue folio stack ("Plate 03 / 12", "6 groups", "36 tools"). Center content is padded 30px at xl. Contact relaxes to a 1440px container (padding 20px / 32px / 64px, vertical 56px / 80px) with an lg two-column split of 1.1fr / 0.9fr and 56px gap. The footer shares the 1440px width and flips to a row at md.
+Skills is a full-bleed band with a 3px blue top rule and an inner 1600px frame that reuses the same 206px / 1fr / 288px column geometry at xl. The 206px margin holds an aria-hidden rotated section name ("Skills") in 34px Anton berry, right-aligned; the 288px margin holds a 10px Courier bold blue folio stack ("6 groups", "36 tools"). The Notes back face instead fills the center stage column with the same horizontal padding as the stage (20px mobile, 32px sm, 30px xl) and its own top/bottom padding (20px / 24px / 32px top, 32px mobile / 24px xl bottom). Its top row pairs a Back control with a right-aligned "Plate 01 / 12" folio, and its detail grid splits `minmax(0,1fr) 250px` with a 32px gap at lg. Contact relaxes to a 1440px container (padding 20px / 32px / 64px, vertical 56px / 80px) with an lg two-column split of 1.1fr / 0.9fr and 56px gap. The footer shares the 1440px width and flips to a row at md.
 
 Section rhythm is 48px vertical padding on mobile and 64px at xl (Contact 56px / 80px); gutters are 20px on mobile and 32px at sm. Cards pad 12px (proof, stack) or 16px (fact sheet, email block). Index rows run 7px vertical padding at 1.5px blue rules. Spacing steps observed: 4, 8, 16, 24, 32, 48, 64px. Breakpoints are sm 640px, md 768px, lg 1024px, xl 1280px.
 
 ### Motion & Interaction
 - **Entry:** one orchestrated paper-rise, 240ms at `cubic-bezier(0.16, 1, 0.3, 1)` (ease-expo), translating 14px up to rest, staged on title (30ms), cover plate (70ms), proof column (110ms), and tagline (150ms). Content is visible by default and animation is `both` fill.
-- **Selection:** the title and subline re-enter with ink-swap (220ms, 8px up); the cover plate re-triggers its register layers (240ms): pink from (-20px, -13px) to (-8px, -6px), blue from (20px, 13px) to (8px, 8px). Notes heading and meta re-run ink-swap on project change.
-- **Hover / browse:** color transitions 150ms; display arrow nudges 2px up-right over 200ms. ArrowUp/ArrowDown cycle the filtered index from anywhere, Escape resets filter and selection, and selecting below xl scrolls to Notes (instant under reduced motion).
-- **Reduced motion:** under `prefers-reduced-motion: reduce`, all animation and transition durations collapse to 0.01ms, paper-rise, register layers, and ink-swap are disabled, and smooth scrolling becomes auto.
+- **Selection:** the title and subline re-enter with ink-swap (220ms, 8px up); the cover plate re-triggers its register layers (240ms): pink from (-20px, -13px) to (-8px, -6px), blue from (20px, 13px) to (8px, 8px).
+- **Stage flip:** "Read the notes" toggles `.is-flipped` on `.stage-card`, rotating it 180° around Y over 520ms ease-expo inside a 1800px-perspective scene. Front and back faces use `transform-style: preserve-3d` and `backface-visibility: hidden`; the back face is pre-rotated 180°. Top and bottom Back controls, Escape while Notes is open, and any project change while Notes is open close the sheet; a project change flips straight to the new project's cover while the index stays live. Opening focuses the top Back control; closing focuses "Read the notes"; cycling with ArrowUp/ArrowDown from a focused index row keeps focus on the row.
+- **Hover / browse:** color transitions 150ms; display arrow nudges 2px up-right over 200ms. ArrowUp/ArrowDown cycle the filtered index from anywhere. Escape closes Notes if open; otherwise it resets filter and selection to All + Drawft. Filter changes keep Notes open only when the selected project stays the same. Below xl, opening, closing, and row selection smooth-scroll `#work` to the top (auto under reduced motion); at xl the page does not scroll on toggle.
+- **Reduced motion:** under `prefers-reduced-motion: reduce`, all animation and transition durations collapse to 0.01ms, paper-rise, register layers, and ink-swap are disabled, the stage card's transition is removed so the flip is an instant face swap with no rotation, and smooth scrolling becomes auto.
 
 ### Named Rules
-**The Three-Frame Rule.** At xl (1280px+) the page is 206px rail / fluid stage / 288px index; Notes and Skills reuse the 206px and 288px margins as aria-hidden folios; below xl everything is one column with the index after the stage.
+**The Three-Frame Rule.** At xl (1280px+) the page is 206px rail / fluid stage / 288px index; the stage's front and back faces share the center column, Skills reuses the 206px and 288px margins as aria-hidden folios, and below xl everything is one column with the index after the stage.
 
-**The Folio Rule.** Counts, plate numbers, group totals, and section names sit in low-emphasis Courier or Anton margin folios at xl and never carry unique information; the same facts appear in the content or chips.
+**The Folio Rule.** Counts, plate numbers, group totals, and section names sit in low-emphasis Courier or Anton folios (Notes plate numbers top-right, Skills margins at xl) and never carry unique information; the same facts appear in the content or chips.
 
 ## Elevation & Depth
 
 This is a flat-print system, not a card-shadow system. Depth comes from overprinted ink layers: offset pink and blue plates behind the cover sheet, solid 0-blur register shadows stepping down-right from printed cards and stickers, and halftone or grain textures screened over fills. The only soft shadows in the build lift photographic plates — the cover plate and the contact portrait — off the paper by a few pixels. The footer and Contact sit under halftone and grain overlays rather than shadows. Surface textures: body dot grid on paper; `.halftone-pink`, `.halftone-blue`, `.halftone-ink` at 8px pitch, `.halftone-paper` at 9px pitch, and a 160px tiled press-grain noise used at 0.4–0.5 overlay opacity; photo plates carry grain at 0.46 plus blue halftone at 0.14.
 
 ### Shadow Vocabulary
-- **Register Pink Small** (`box-shadow: 4px 4px 0 #ff3ea5`): Sun What-it-does card, rail Say-hello sticker, paper-bright stack card.
+- **Register Pink Small** (`box-shadow: 4px 4px 0 #ff3ea5`): Sun What-it-does card, rail Say-hello sticker, paper-bright stack card, and the "Read the notes" stage button.
 - **Register Blue Small** (`box-shadow: 4px 4px 0 #1e3fff`): Pink Proof card.
-- **Register Pink Medium** (`box-shadow: 5px 5px 0 #ff3ea5`): Sun fact-sheet sticker in Notes.
+- **Register Sun Small** (`box-shadow: 3px 3px 0 #ffd12a`): Back controls on the Notes face.
+- **Register Pink Medium** (`box-shadow: 5px 5px 0 #ff3ea5`): Sun fact-sheet sticker on the Notes face.
 - **Register Pink Large** (`box-shadow: 6px 6px 0 #ff3ea5`): Paper-bright email clipboard block in Contact.
 - **Plate Lift** (`box-shadow: 0 10px 24px rgba(17, 22, 77, 0.16)`): Top sheet of the cover plate; the contact portrait uses the same role at `0 12px 26px rgba(17, 22, 77, 0.18)`.
 - **Type Register** (`text-shadow: 0.05em 0.04em 0 #ff3ea5` on the stage title; `3px 2px 0 #1e3fff` on sublines; `3px 3px 0 #ff3ea5` on the Skills heading; `5px 4px 0 #ff3ea5` on "Say hello."): Display-type overprint only.
@@ -234,9 +256,9 @@ This is a flat-print system, not a card-shadow system. Depth comes from overprin
 
 ## Shapes
 
-Stock is cut square: every panel, card, chip, button, tag, plate, and image well is a 0px-radius rectangle. Circles appear only as the oversized decorative sunflower overprint disc (340px in the stage at xl, 310px in Skills), the three 12px ink-legend dots in the rail, and the scrollbar thumb pill. Keyline weights carry hierarchy: 3px blue for shell boundaries, section rules, cover-plate frame, and the email block; 2.5px blue for proof cards, fact sheet, and rail sticker; 2px blue for buttons, primary action cards, and the small tag set; 1.8px blue for meta tags; 1.6px blue for filter chips; 1.5px blue for index row rules and Notes definition dividers (blue at 30%). Pink rules mark selection and separators: 1.5px underline on the active index row, 3px underline under the active nav item and tagline, 2px footer top divider above the folio legend.
+Stock is cut square: every panel, card, chip, button, tag, plate, and image well is a 0px-radius rectangle. Circles appear only as the oversized decorative sunflower overprint disc (340px in the stage at xl, 310px in Skills), the three 12px ink-legend dots in the rail, and the scrollbar thumb pill. Keyline weights carry hierarchy: 3px blue for shell boundaries, section rules, cover-plate frame, and the email block; 2.5px blue for proof cards, fact sheet, rail sticker, Read notes and Back controls; 2px blue for primary action cards, chips, and the small tag set; 1.8px blue for meta tags; 1.6px blue for filter chips; 1.5px blue for index row rules and Notes definition dividers (blue at 30%). Pink rules mark selection and separators: 1.5px underline on the active index row, 3px underline under the active nav item and tagline, 2px footer top divider above the folio legend.
 
-Pasted-paper geometry is slightly off-axis: the cover plate rotates -1.2° with a 566/308 aspect image area capped at 600px; the contact portrait rotates +1.3° at a 4/5 aspect capped at 330px; the rail sticker rotates -1.4°; decorative slabs rotate -9° behind the stage and -6° in Skills, and the contact halftone patch rotates +8°. The body clips horizontal overflow so rotated pieces never create a scrollbar, and cover/portrait images are clipped inside their 3px blue-bordered sheets with a 34px (plate) or 30px (portrait) caption bar. All icons are lucide-react line icons, 12–19px, strokeWidth 2.25–2.75. Missing project artifacts use flat vector diagrams in the same inks (pink, blue, sun, paper, ink) rather than invented screenshots.
+Pasted-paper geometry is slightly off-axis: the cover plate rotates -1.2° with a 566/308 aspect image area capped at 600px; the contact portrait rotates +1.3° at a 4/5 aspect capped at 330px; the rail sticker rotates -1.4°; decorative slabs rotate -9° behind the stage and -6° in Skills, and the contact halftone patch rotates +8°. The body clips horizontal overflow so rotated pieces never create a scrollbar, and cover/portrait images are clipped inside their 3px blue-bordered sheets with a 34px (plate) or 30px (portrait) caption bar. All icons are lucide-react line icons, 12–20px, strokeWidth 2.25–2.75. Missing project artifacts use flat vector diagrams in the same inks (pink, blue, sun, paper, ink) rather than invented screenshots.
 
 ### Named Rules
 **The Square Stock Rule.** Surfaces are 0px-radius rectangles; circles are only the oversized sun overprint disc, 12px ink legend dots, and the scrollbar thumb. Pasted plates rotate ±1.2–1.4°.
@@ -250,6 +272,8 @@ There are no form inputs in the shipped system; contact is clipboard-copy plus m
 - **Primary (copy email):** Blue fill with paper text, Courier Prime 700 11px uppercase at 0.06em tracking, padding 10px 14px, inline lucide Copy icon (16px) swapping to Check when copied. Hover shifts both fill and border to Berry and keeps paper text. Copied status persists 2.8s and announces via a polite status line.
 - **Filled social (GitHub):** Blue fill, 2px blue border, paper text in Anton 20px uppercase, padding 10px 16px, lucide Github 19px plus ArrowUpRight 17px; hover fills and borders Midnight Ink.
 - **Outline (LinkedIn):** Transparent fill, 2px blue border, Midnight Ink text in Anton 20px uppercase, padding 10px 16px, lucide Linkedin 19px plus ArrowUpRight 17px; hover fills blue with paper text.
+- **Read the notes (stage):** Blue fill, paper text, 2.5px blue border, Anton 20px uppercase at 0.02em tracking, padding 10px 16px, min-height 44px, lucide ArrowRight 20px, and `4px 4px 0 #ff3ea5`; hover fills Midnight Ink and nudges the arrow 4px right. Full width under sm and auto width beside the subline from sm.
+- **Back controls (Notes face):** Paper-bright fill, 2.5px blue border, Courier Prime 700 11px uppercase blue at 0.08em tracking, padding 8px 14px, min-height 44px, lucide ArrowLeft 16px, and `3px 3px 0 #ffd12a`; hover and focus-visible fill Sunflower. The top control reads "Back"; the bottom control reads "Back to cover".
 
 ### Chips
 - **Filter chips:** Rectangular, 1.6px blue border, Courier Prime 700 10px uppercase at 0.02em tracking, padding 4px 8px. Idle state is transparent with blue text and a hover wash of sun at 70%; selected state flips to blue fill with paper text and sets `aria-pressed`. Order is ALL 12 (count derived), WEB, AI / DSP, SYSTEMS.
@@ -263,6 +287,7 @@ There are no form inputs in the shipped system; contact is clipboard-copy plus m
 ### Cards / Containers
 - **Corner Style:** Square (0px radius).
 - **Proof cards:** 2.5px blue border, 12px padding, 4px 4px 0 register shadow. Three fills repeat: sun with ink text and pink shadow (What it does), pink with ink text and blue shadow plus pink halftone/grain overlays (Proof), paper-bright with ink text and pink shadow (Stack). Labels are Courier 9.5px bold uppercase at 0.12em; Stack's label is Berry. Proof headlines are Anton 23px; What-it-does headings are Anton 25px blue.
+- **Notes job sheet (stage back face):** Warm Stock Paper filling the center stage column, with the same horizontal padding as WorkStage (20px / 32px / 30px) and at least one viewport height at xl. Top row pairs the small Back control with a right-aligned 10px Courier blue "Plate 01 / 12" folio; then a direct blue Anton project name (clamp 2.6rem–4.5rem), berry subline, period/domain/award meta tags, 65ch lead paragraph, and an lg grid of "How it was built" definition rows plus the fact-sheet sticker. A 2px blue rule above the bottom row holds the second Back control and a berry "SHORTNAME · PROJECT NOTES" folio from sm up. There is no kicker strip above the title.
 - **Fact sheet sticker (Notes):** Sun fill, 2.5px blue border, 16px padding, `5px 5px 0 #ff3ea5`, unrotated; Anton 27px blue heading, Courier 9.5px field labels, Archivo 600 13.5px values, and a 2px blue top rule separating the action links.
 - **Email clipboard block (Contact):** Paper-bright fill, 3px blue border, 16px padding, `6px 6px 0 #ff3ea5`; Berry 10px Courier EMAIL label, bold Archivo email address, Copy email primary button, display "Open mail app" link, and a reserved polite status line (ink for copied, berry for error).
 - **Stack card:** Paper-bright, 2.5px blue border, 12px padding, pink 4px register shadow, semibold Archivo 11.5px stack joined by middle dots.
@@ -275,6 +300,9 @@ There are no form inputs in the shipped system; contact is clipboard-copy plus m
 ### Cover Plate (Signature)
 The lead artifact is a three-layer printed plate in a max-600px figure rotated -1.2°. An aria-hidden pink layer (3px blue border) sits at (-8px, -6px) and a blue layer sits at (8px, 8px); the top sheet is paper-bright with a 3px blue border and paper lift shadow. Its 34px caption bar carries the blue plate caption on the left and a Berry category tag on the right in 9–10.5px Courier bold uppercase, separated by a 2px blue rule. The 566/308 media well renders the real project capture with press grain at 0.46 and blue halftone at 0.14, a contain-fitted capture on paper-bright, or a factual ink diagram. On selection the keyed plate remounts and re-runs the pink/blue register animations over 240ms. The contact portrait reuses the same layered-plate grammar at +1.3° with a 4/5 photo well and 30px caption bar reading "Minh · District 7" / "HCMC".
 
+### Stage Flip Sheet (Signature)
+The center column is a two-sided card in a `perspective: 1800px` scene. `.stage-card` holds `transform-style: preserve-3d` and rotates from `rotateY(0deg)` to `rotateY(180deg)` over 520ms with `--ease-expo`; the front face is WorkStage and the back face is ProjectNotes pre-rotated 180°. Both faces use `backface-visibility: hidden`. Only the active face sits in flow; the inactive face is absolute, `pointer-events: none`, `inert`, and `aria-hidden`, and the `#work` section clips overflow so the hidden sheet never overlaps the index or Skills. The stage's "Read the notes" control and the Notes "Back" controls are real buttons; focus moves to the top Back on open and back to "Read the notes" on close (Arrow cycling from a focused index row keeps focus on the row). Under `prefers-reduced-motion: reduce` the transition is removed and the face swaps instantly without rotation.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -284,8 +312,9 @@ The lead artifact is a three-layer printed plate in a max-600px figure rotated -
 - **Do** book selection with Sunflower fill and a 1.5px pink underline, and keep ruled index rows at 1.5px blue with Courier numbers in Berry.
 - **Do** give each raised printed block exactly one 0-blur 4–6px offset shadow in pink or blue, and keep soft shadows only on photographic plates.
 - **Do** use lucide-react line icons at 12–19px, strokeWidth 2.25–2.75, and inline vector diagrams for projects without real captures.
-- **Do** honor `prefers-reduced-motion` by disabling paper-rise, register shifts, and ink-swap, and keep a 3px ink focus outline at 3px offset (paper-colored inside `.on-ink`).
-- **Do** keep all animation within 180–260ms on ease-expo and leave content visible at rest.
+- **Do** honor `prefers-reduced-motion` by disabling paper-rise, register shifts, ink-swap, and the 520ms stage flip (instant face swap), and keep a 3px ink focus outline at 3px offset (paper-colored inside `.on-ink`).
+- **Do** keep micro-animations within 180–260ms on ease-expo, use 520ms ease-expo for the stage flip, and leave content visible at rest.
+- **Do** keep Notes on the back face of the stage card; any project change while Notes is open flips straight back to the new cover, and inactive faces stay `inert` + `aria-hidden`.
 
 ### Don't:
 - **Don't** add eyebrows, kickers, overlines, numbered intro strips, or a hero masthead strip above headings; domain and count data belong in chips and margin folios.
@@ -295,3 +324,4 @@ The lead artifact is a three-layer printed plate in a max-600px figure rotated -
 - **Don't** fabricate screenshots, logos, clients, metrics, or testimonials; use real captures, real photos, or clearly labelled factual diagrams.
 - **Don't** make content or state depend on aria-hidden margin folios, or repeat role/location data in a hero strip.
 - **Don't** add blur to register shadows, stack multiple hard shadows on one block, or let decoration cause horizontal scroll.
+- **Don't** reinstate a standalone Notes section below the work area, a horizontal slide track, or a notes view that persists across project selection.
