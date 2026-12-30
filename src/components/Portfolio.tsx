@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import type {
     PersonalInfo,
@@ -39,6 +39,9 @@ export function Portfolio({
     const firstProjectId = projects[0]?._id ?? "";
     const [domain, setDomain] = useState<DomainFilter>("all");
     const [selectedId, setSelectedId] = useState(firstProjectId);
+    const [notesOpen, setNotesOpen] = useState(false);
+    const readNotesRef = useRef<HTMLButtonElement | null>(null);
+    const backNotesRef = useRef<HTMLButtonElement | null>(null);
 
     const filteredProjects = useMemo(
         () =>
@@ -54,6 +57,44 @@ export function Portfolio({
         filteredProjects.find((project) => project._id === selectedId) ??
         filteredProjects[0] ??
         projects[0];
+    const selectedProjectId = selectedProject?._id ?? "";
+
+    const scrollWorkTop = useCallback(() => {
+        if (!window.matchMedia("(max-width: 1279px)").matches) return;
+        const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+        ).matches;
+        window.requestAnimationFrame(() => {
+            document.getElementById("work")?.scrollIntoView({
+                behavior: reduceMotion ? "auto" : "smooth",
+                block: "start",
+            });
+        });
+    }, []);
+
+    const focusBackNotes = useCallback(() => {
+        window.requestAnimationFrame(() => {
+            backNotesRef.current?.focus({ preventScroll: true });
+        });
+    }, []);
+
+    const focusReadNotes = useCallback(() => {
+        window.requestAnimationFrame(() => {
+            readNotesRef.current?.focus({ preventScroll: true });
+        });
+    }, []);
+
+    const handleOpenNotes = useCallback(() => {
+        setNotesOpen(true);
+        focusBackNotes();
+        scrollWorkTop();
+    }, [focusBackNotes, scrollWorkTop]);
+
+    const handleCloseNotes = useCallback(() => {
+        setNotesOpen(false);
+        focusReadNotes();
+        scrollWorkTop();
+    }, [focusReadNotes, scrollWorkTop]);
 
     const handleDomainChange = useCallback(
         (nextDomain: DomainFilter) => {
@@ -63,13 +104,25 @@ export function Portfolio({
                     nextDomain === "all" ||
                     getProjectDomain(project) === nextDomain,
             );
-            setSelectedId((current) =>
-                nextList.some((project) => project._id === current)
-                    ? current
-                    : (nextList[0]?._id ?? current),
-            );
+            const nextId = nextList.some(
+                (project) => project._id === selectedProjectId,
+            )
+                ? selectedProjectId
+                : (nextList[0]?._id ?? selectedProjectId);
+            setSelectedId(nextId);
+            if (notesOpen && nextId !== selectedProjectId) {
+                setNotesOpen(false);
+                focusReadNotes();
+                scrollWorkTop();
+            }
         },
-        [projects],
+        [
+            focusReadNotes,
+            notesOpen,
+            projects,
+            scrollWorkTop,
+            selectedProjectId,
+        ],
     );
 
     useEffect(() => {
@@ -86,6 +139,12 @@ export function Portfolio({
             }
 
             if (event.key === "Escape") {
+                if (notesOpen) {
+                    setNotesOpen(false);
+                    focusReadNotes();
+                    scrollWorkTop();
+                    return;
+                }
                 if (domain !== "all" || selectedId !== firstProjectId) {
                     setDomain("all");
                     setSelectedId(firstProjectId);
@@ -109,10 +168,19 @@ export function Portfolio({
                           filteredProjects.length) %
                       filteredProjects.length;
             const nextProject = filteredProjects[nextIndex];
+            const active = document.activeElement as HTMLElement | null;
+            const fromRow = Boolean(
+                active?.hasAttribute("data-project-row"),
+            );
             setSelectedId(nextProject._id);
 
-            const active = document.activeElement as HTMLElement | null;
-            if (active?.hasAttribute("data-project-row")) {
+            if (notesOpen && nextProject._id !== selectedProjectId) {
+                setNotesOpen(false);
+                if (!fromRow) focusReadNotes();
+                scrollWorkTop();
+            }
+
+            if (fromRow) {
                 window.requestAnimationFrame(() => {
                     const row = document.querySelector<HTMLButtonElement>(
                         `[data-project-row][data-project-id="${nextProject._id}"]`,
@@ -124,22 +192,28 @@ export function Portfolio({
 
         window.addEventListener("keydown", onKeyDown);
         return () => window.removeEventListener("keydown", onKeyDown);
-    }, [domain, filteredProjects, firstProjectId, selectedId]);
+    }, [
+        domain,
+        filteredProjects,
+        firstProjectId,
+        focusReadNotes,
+        notesOpen,
+        scrollWorkTop,
+        selectedId,
+        selectedProjectId,
+    ]);
 
-    const handleSelectProject = useCallback((id: string) => {
-        setSelectedId(id);
-        if (window.matchMedia("(max-width: 1279px)").matches) {
-            const reduceMotion = window.matchMedia(
-                "(prefers-reduced-motion: reduce)",
-            ).matches;
-            window.requestAnimationFrame(() => {
-                document.getElementById("notes")?.scrollIntoView({
-                    behavior: reduceMotion ? "auto" : "smooth",
-                    block: "start",
-                });
-            });
-        }
-    }, []);
+    const handleSelectProject = useCallback(
+        (id: string) => {
+            setSelectedId(id);
+            if (notesOpen && id !== selectedProjectId) {
+                setNotesOpen(false);
+                focusReadNotes();
+            }
+            scrollWorkTop();
+        },
+        [focusReadNotes, notesOpen, scrollWorkTop, selectedProjectId],
+    );
 
     if (!selectedProject) return null;
 
@@ -303,11 +377,56 @@ export function Portfolio({
                     </div>
                 </aside>
 
-                <WorkStage
-                    project={selectedProject}
-                    copy={selectedCopy}
-                    tagline={personalInfo.tagline}
-                />
+                <section
+                    id="work"
+                    aria-label="Selected work"
+                    className="relative min-w-0 overflow-clip xl:min-h-screen"
+                >
+                    <div className="stage-scene relative">
+                        <div
+                            className={`stage-card relative ${
+                                notesOpen ? "is-flipped" : ""
+                            }`}
+                        >
+                            <div
+                                className={`stage-face stage-face-front ${
+                                    notesOpen
+                                        ? "pointer-events-none absolute inset-x-0 top-0"
+                                        : "relative"
+                                }`}
+                                aria-hidden={notesOpen}
+                                inert={notesOpen}
+                            >
+                                <WorkStage
+                                    project={selectedProject}
+                                    copy={selectedCopy}
+                                    tagline={personalInfo.tagline}
+                                    onOpenNotes={handleOpenNotes}
+                                    openNotesButtonRef={readNotesRef}
+                                />
+                            </div>
+
+                            <div
+                                className={`stage-face stage-face-back ${
+                                    notesOpen
+                                        ? "relative"
+                                        : "pointer-events-none absolute inset-x-0 top-0"
+                                }`}
+                                aria-hidden={!notesOpen}
+                                inert={!notesOpen}
+                            >
+                                <ProjectNotes
+                                    project={selectedProject}
+                                    copy={selectedCopy}
+                                    index={selectedIndex}
+                                    total={projects.length}
+                                    onBack={handleCloseNotes}
+                                    backButtonRef={backNotesRef}
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
                 <ProjectIndex
                     projects={projects}
@@ -318,13 +437,6 @@ export function Portfolio({
                     onSelectProject={handleSelectProject}
                 />
             </div>
-
-            <ProjectNotes
-                project={selectedProject}
-                copy={selectedCopy}
-                index={selectedIndex}
-                total={projects.length}
-            />
 
             <SkillsSection skillCategories={skillCategories} />
 

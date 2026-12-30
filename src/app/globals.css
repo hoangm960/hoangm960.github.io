@@ -211,6 +211,29 @@
     animation: ink-swap 220ms var(--ease-expo) both;
 }
 
+.stage-scene {
+    perspective: 1800px;
+}
+
+.stage-card {
+    transform: rotateY(0deg);
+    transform-style: preserve-3d;
+    transition: transform 520ms var(--ease-expo);
+}
+
+.stage-card.is-flipped {
+    transform: rotateY(180deg);
+}
+
+.stage-face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.stage-face-back {
+    transform: rotateY(180deg);
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
@@ -230,5 +253,9 @@
     .plate-fresh .plate-layer-blue,
     .ink-swap {
         animation: none !important;
+    }
+
+    .stage-card {
+        transition: none !important;
     }
 }

@@ -1,4 +1,5 @@
-import { ArrowUpRight } from "lucide-react";
+import type { RefObject } from "react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/data";
 import type { WorkCopy } from "@/lib/work-types";
 import { CoverPlate } from "@/components/CoverPlate";
@@ -7,9 +8,17 @@ type WorkStageProps = {
     project: Project;
     copy: WorkCopy;
     tagline: string;
+    onOpenNotes: () => void;
+    openNotesButtonRef: RefObject<HTMLButtonElement | null>;
 };
 
-export function WorkStage({ project, copy, tagline }: WorkStageProps) {
+export function WorkStage({
+    project,
+    copy,
+    tagline,
+    onOpenNotes,
+    openNotesButtonRef,
+}: WorkStageProps) {
     const length = copy.shortName.length;
     const titleSize =
         length <= 7
@@ -19,11 +28,7 @@ export function WorkStage({ project, copy, tagline }: WorkStageProps) {
               : "text-[clamp(3rem,5.2vw,4.9rem)]";
 
     return (
-        <section
-            id="work"
-            aria-label="Selected work"
-            className="relative flex flex-col overflow-x-clip px-5 pb-6 pt-5 sm:px-8 sm:pt-6 xl:min-h-screen xl:px-[30px] xl:pb-5 xl:pt-8"
-        >
+        <div className="relative flex flex-col overflow-x-clip px-5 pb-6 pt-5 sm:px-8 sm:pt-6 xl:min-h-screen xl:px-[30px] xl:pb-5 xl:pt-8">
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -41,13 +46,28 @@ export function WorkStage({ project, copy, tagline }: WorkStageProps) {
                         {copy.shortName}
                     </span>
                 </h1>
-                <p
-                    key={`sub-${project._id}`}
-                    className="ink-swap relative z-10 mt-1.5 font-display text-[clamp(1.9rem,3.4vw,3rem)] uppercase leading-[0.95] tracking-[0.005em] text-berry"
-                    style={{ textShadow: "3px 2px 0 #1e3fff" }}
-                >
-                    {copy.subline}
-                </p>
+                <div className="mt-1.5 flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
+                    <p
+                        key={`sub-${project._id}`}
+                        className="ink-swap relative z-10 min-w-0 font-display text-[clamp(1.9rem,3.4vw,3rem)] uppercase leading-[0.95] tracking-[0.005em] text-berry"
+                        style={{ textShadow: "3px 2px 0 #1e3fff" }}
+                    >
+                        {copy.subline}
+                    </p>
+                    <button
+                        ref={openNotesButtonRef}
+                        type="button"
+                        onClick={onOpenNotes}
+                        className="group inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 border-[2.5px] border-blue bg-blue px-4 py-2.5 font-display text-[20px] uppercase leading-none tracking-[0.02em] text-paper shadow-[4px_4px_0_#ff3ea5] transition-colors hover:bg-ink sm:w-auto"
+                    >
+                        Read the notes
+                        <ArrowRight
+                            aria-hidden="true"
+                            className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1"
+                            strokeWidth={2.75}
+                        />
+                    </button>
+                </div>
             </div>
 
             <div className="relative z-10 mt-6 grid flex-1 content-start gap-6 sm:mt-7 xl:mt-8 xl:grid-cols-[minmax(0,1fr)_216px] xl:gap-x-6 xl:gap-y-0">
@@ -150,6 +170,6 @@ export function WorkStage({ project, copy, tagline }: WorkStageProps) {
             <p className="paper-rise rise-4 relative z-10 mt-8 max-w-[560px] border-b-[3px] border-pink pb-1.5 font-display text-[clamp(1.05rem,1.75vw,1.35rem)] uppercase leading-[1.18] text-blue xl:mt-auto xl:pt-8">
                 {tagline}
             </p>
-        </section>
+        </div>
     );
 }
