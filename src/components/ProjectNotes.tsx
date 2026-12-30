@@ -17,9 +17,6 @@ type ProjectNotesProps = {
     backButtonRef: RefObject<HTMLButtonElement | null>;
 };
 
-const backButtonClass =
-    "group inline-flex min-h-11 items-center justify-center gap-2 border-[2.5px] border-blue bg-paper-bright px-3.5 py-2 font-mono text-[11px] font-bold uppercase leading-none tracking-[0.08em] text-blue shadow-[3px_3px_0_#ffd12a] transition-colors hover:bg-sun focus-visible:bg-sun";
-
 export function ProjectNotes({
     project,
     copy,
@@ -38,19 +35,6 @@ export function ProjectNotes({
             className="relative flex min-h-full flex-col overflow-x-clip bg-paper px-5 pb-8 pt-5 sm:px-8 sm:pt-6 xl:min-h-screen xl:px-[30px] xl:pb-6 xl:pt-8"
         >
             <div className="flex items-center justify-between gap-3">
-                <button
-                    ref={backButtonRef}
-                    type="button"
-                    onClick={onBack}
-                    className={backButtonClass}
-                >
-                    <ArrowLeft
-                        aria-hidden="true"
-                        className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-0.5"
-                        strokeWidth={2.75}
-                    />
-                    Back
-                </button>
                 <p className="font-mono text-[10px] font-bold uppercase leading-none tracking-[0.06em] text-blue tabular-nums">
                     Plate {String(index + 1).padStart(2, "0")} / {total}
                 </p>
@@ -63,9 +47,24 @@ export function ProjectNotes({
                 >
                     {project.name}
                 </h2>
-                <p className="mt-2.5 font-display text-[clamp(1.2rem,2vw,1.65rem)] uppercase leading-none tracking-[0.015em] text-berry">
-                    {copy.subline}
-                </p>
+                <div className="mt-2.5 flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
+                    <p className="relative z-10 min-w-0 font-display text-[clamp(1.2rem,2vw,1.65rem)] uppercase leading-none tracking-[0.015em] text-berry">
+                        {copy.subline}
+                    </p>
+                    <button
+                        ref={backButtonRef}
+                        type="button"
+                        onClick={onBack}
+                        className="group inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 border-[2.5px] border-blue bg-blue px-4 py-2.5 font-display text-[20px] uppercase leading-none tracking-[0.02em] text-paper shadow-[4px_4px_0_#ff3ea5] transition-colors hover:bg-ink sm:w-auto"
+                    >
+                        <ArrowLeft
+                            aria-hidden="true"
+                            className="h-5 w-5 transition-transform duration-200 group-hover:-translate-x-1"
+                            strokeWidth={2.75}
+                        />
+                        Back
+                    </button>
+                </div>
 
                 <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[10.5px] font-bold uppercase leading-none tracking-[0.05em]">
                     <span className="border-[1.8px] border-blue bg-paper-bright px-2.5 py-1.5 text-blue tabular-nums">
@@ -187,24 +186,6 @@ export function ProjectNotes({
                         </div>
                     </aside>
                 </div>
-            </div>
-
-            <div className="mt-8 flex items-center justify-between gap-3 border-t-2 border-blue pt-5 xl:mt-auto">
-                <button
-                    type="button"
-                    onClick={onBack}
-                    className={backButtonClass}
-                >
-                    <ArrowLeft
-                        aria-hidden="true"
-                        className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-0.5"
-                        strokeWidth={2.75}
-                    />
-                    Back to cover
-                </button>
-                <p className="hidden font-mono text-[9.5px] font-bold uppercase leading-none tracking-[0.04em] text-berry sm:block">
-                    {copy.shortName} · Project notes
-                </p>
             </div>
         </section>
     );
