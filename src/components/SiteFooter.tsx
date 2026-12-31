@@ -16,7 +16,7 @@ export function SiteFooter({
     year: number;
 }) {
     return (
-        <footer className="on-ink relative isolate overflow-hidden border-t-[3px] border-blue bg-blue text-paper">
+        <footer className="on-ink relative isolate overflow-hidden border-t-[3px] border-blue bg-blue text-paper dark:bg-deep dark:text-ink">
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 -z-10"

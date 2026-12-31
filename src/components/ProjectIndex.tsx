@@ -66,7 +66,7 @@ export function ProjectIndex({
                             className={`border-[1.6px] border-blue px-2 py-1 font-mono text-[10px] font-bold uppercase leading-none tracking-[0.02em] transition-colors ${
                                 active
                                     ? "bg-blue text-paper"
-                                    : "text-blue hover:bg-sun/70"
+                                    : "text-blue hover:bg-wash/70"
                             }`}
                         >
                             {label}
@@ -100,8 +100,8 @@ export function ProjectIndex({
                                     onClick={() => onSelectProject(project._id)}
                                     className={`-mx-2 flex w-[calc(100%+16px)] items-baseline gap-2.5 px-2 py-[7px] text-left font-display text-[17px] uppercase leading-none tracking-[0.015em] transition-colors ${
                                         isSelected
-                                            ? "border-b-[1.5px] border-pink bg-sun text-ink"
-                                            : "text-blue hover:bg-sun/60"
+                                            ? "print-surface border-b-[1.5px] border-pink bg-sun text-ink"
+                                            : "text-blue hover:bg-wash/60"
                                     }`}
                                 >
                                     <span className="w-[22px] shrink-0 font-mono text-[10px] font-bold tabular-nums text-berry">

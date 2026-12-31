@@ -21,7 +21,7 @@ export function SkillsSection({
                 className="pointer-events-none absolute inset-0 overflow-hidden"
             >
                 <div className="absolute right-[-120px] top-[20px] hidden h-[310px] w-[310px] rounded-full bg-sun lg:block" />
-                <div className="absolute bottom-[22px] left-[17%] hidden h-[66px] w-[160px] rotate-[-6deg] bg-pink opacity-85 mix-blend-multiply xl:block" />
+                <div className="decor-slab absolute bottom-[22px] left-[17%] hidden h-[66px] w-[160px] rotate-[-6deg] bg-pink xl:block" />
             </div>
 
             <div className="relative mx-auto w-full max-w-[1600px] px-5 py-12 sm:px-8 xl:px-0 xl:py-16">
@@ -38,8 +38,11 @@ export function SkillsSection({
                     <div className="min-w-0 xl:px-[30px]">
                         <h2
                             id="skills-title"
-                            className="relative z-10 max-w-[15ch] font-display text-[clamp(2.6rem,4.8vw,4.5rem)] uppercase leading-[0.9] tracking-[-0.005em] text-blue"
-                            style={{ textShadow: "3px 3px 0 #ff3ea5" }}
+                            className="relative z-10 max-w-[15ch] font-display text-[clamp(2.6rem,4.8vw,4.5rem)] uppercase leading-[0.9] tracking-[-0.005em] text-blue dark:text-[#dce6ff]"
+                            style={{
+                                textShadow:
+                                    "3px 3px 0 var(--display-shadow-pink)",
+                            }}
                         >
                             Tools I reach for
                         </h2>

@@ -43,7 +43,7 @@ export function ProjectNotes({
             <div className="ink-swap">
                 <h2
                     id="notes-title"
-                    className="mt-5 max-w-[18ch] font-display text-[clamp(2.6rem,4.8vw,4.5rem)] uppercase leading-[0.9] tracking-[-0.005em] text-blue"
+                    className="mt-5 max-w-[18ch] font-display text-[clamp(2.6rem,4.8vw,4.5rem)] uppercase leading-[0.9] tracking-[-0.005em] text-blue dark:text-[#dce6ff]"
                 >
                     {project.name}
                 </h2>
@@ -55,7 +55,7 @@ export function ProjectNotes({
                         ref={backButtonRef}
                         type="button"
                         onClick={onBack}
-                        className="group inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 border-[2.5px] border-blue bg-blue px-4 py-2.5 font-display text-[20px] uppercase leading-none tracking-[0.02em] text-paper shadow-[4px_4px_0_#ff3ea5] transition-colors hover:bg-ink sm:w-auto"
+                        className="group inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 border-[2.5px] border-blue bg-blue px-4 py-2.5 font-display text-[20px] uppercase leading-none tracking-[0.02em] text-paper shadow-[4px_4px_0_var(--color-pink)] transition-colors hover:bg-ink sm:w-auto"
                     >
                         <ArrowLeft
                             aria-hidden="true"
@@ -74,7 +74,7 @@ export function ProjectNotes({
                         {domain.long}
                     </span>
                     {copy.award && (
-                        <span className="border-[1.8px] border-blue bg-pink px-2.5 py-1.5 text-ink">
+                        <span className="print-surface border-[1.8px] border-blue bg-pink px-2.5 py-1.5 text-ink">
                             {copy.award}
                         </span>
                     )}
@@ -106,7 +106,7 @@ export function ProjectNotes({
                         </dl>
                     </div>
 
-                    <aside className="self-start border-[2.5px] border-blue bg-sun p-4 text-ink shadow-[5px_5px_0_#ff3ea5]">
+                    <aside className="print-surface self-start border-[2.5px] border-blue bg-sun p-4 text-ink shadow-[5px_5px_0_var(--color-pink)]">
                         <h3 className="font-display text-[27px] uppercase leading-none text-blue">
                             Fact sheet
                         </h3>
