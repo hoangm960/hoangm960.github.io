@@ -32,7 +32,7 @@ export function ProjectNotes({
         <section
             id="notes"
             aria-labelledby="notes-title"
-            className="relative flex min-h-full flex-col overflow-x-clip bg-paper px-5 pb-8 pt-5 sm:px-8 sm:pt-6 xl:min-h-screen xl:px-[30px] xl:pb-6 xl:pt-8"
+            className="relative flex min-h-full flex-col overflow-x-clip bg-paper px-5 pb-8 pt-5 sm:px-8 sm:pt-6 xl:min-h-screen xl:px-[30px] xl:pb-28 xl:pt-8"
         >
             <div className="flex items-center justify-between gap-3">
                 <p className="font-mono text-[10px] font-bold uppercase leading-none tracking-[0.06em] text-blue tabular-nums">

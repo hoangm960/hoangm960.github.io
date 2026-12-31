@@ -400,7 +400,6 @@ export function Portfolio({
                                 <WorkStage
                                     project={selectedProject}
                                     copy={selectedCopy}
-                                    tagline={personalInfo.tagline}
                                     onOpenNotes={handleOpenNotes}
                                     openNotesButtonRef={readNotesRef}
                                 />
@@ -425,6 +424,12 @@ export function Portfolio({
                                 />
                             </div>
                         </div>
+                    </div>
+
+                    <div className="relative z-20 mt-2 px-5 pb-6 sm:px-8 xl:absolute xl:inset-x-0 xl:bottom-0 xl:mt-0 xl:px-[30px] xl:pb-5">
+                        <p className="paper-rise rise-4 max-w-[560px] border-b-[3px] border-pink pb-1.5 font-display text-[clamp(1.05rem,1.75vw,1.35rem)] uppercase leading-[1.18] text-blue">
+                            {personalInfo.tagline}
+                        </p>
                     </div>
                 </section>
 

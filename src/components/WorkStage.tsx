@@ -7,7 +7,6 @@ import { CoverPlate } from "@/components/CoverPlate";
 type WorkStageProps = {
     project: Project;
     copy: WorkCopy;
-    tagline: string;
     onOpenNotes: () => void;
     openNotesButtonRef: RefObject<HTMLButtonElement | null>;
 };
@@ -15,7 +14,6 @@ type WorkStageProps = {
 export function WorkStage({
     project,
     copy,
-    tagline,
     onOpenNotes,
     openNotesButtonRef,
 }: WorkStageProps) {
@@ -28,7 +26,7 @@ export function WorkStage({
               : "text-[clamp(3rem,5.2vw,4.9rem)]";
 
     return (
-        <div className="relative flex flex-col overflow-x-clip px-5 pb-6 pt-5 sm:px-8 sm:pt-6 xl:min-h-screen xl:px-[30px] xl:pb-5 xl:pt-8">
+        <div className="relative flex flex-col overflow-x-clip px-5 pb-6 pt-5 sm:px-8 sm:pt-6 xl:min-h-screen xl:px-[30px] xl:pb-28 xl:pt-8">
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -166,10 +164,6 @@ export function WorkStage({
                     </article>
                 </div>
             </div>
-
-            <p className="paper-rise rise-4 relative z-10 mt-8 max-w-[560px] border-b-[3px] border-pink pb-1.5 font-display text-[clamp(1.05rem,1.75vw,1.35rem)] uppercase leading-[1.18] text-blue xl:mt-auto xl:pt-8">
-                {tagline}
-            </p>
         </div>
     );
 }
