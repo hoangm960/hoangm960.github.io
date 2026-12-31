@@ -313,6 +313,7 @@
 }
 
 .stage-face {
+    transform: rotateY(0deg);
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
 }
