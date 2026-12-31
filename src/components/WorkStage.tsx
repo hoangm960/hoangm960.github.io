@@ -1,5 +1,4 @@
-import type { RefObject } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/data";
 import type { WorkCopy } from "@/lib/work-types";
 import { CoverPlate } from "@/components/CoverPlate";
@@ -7,74 +6,20 @@ import { CoverPlate } from "@/components/CoverPlate";
 type WorkStageProps = {
     project: Project;
     copy: WorkCopy;
-    onOpenNotes: () => void;
-    openNotesButtonRef: RefObject<HTMLButtonElement | null>;
 };
 
-export function WorkStage({
-    project,
-    copy,
-    onOpenNotes,
-    openNotesButtonRef,
-}: WorkStageProps) {
-    const length = copy.shortName.length;
-    const titleSize =
-        length <= 7
-            ? "text-[clamp(5rem,9.4vw,8.5rem)]"
-            : length <= 11
-              ? "text-[clamp(3.9rem,6.6vw,6.2rem)]"
-              : "text-[clamp(3rem,5.2vw,4.9rem)]";
-
+export function WorkStage({ project, copy }: WorkStageProps) {
     return (
-        <div className="relative flex flex-col overflow-x-clip px-5 pb-6 pt-5 sm:px-8 sm:pt-6 xl:min-h-screen xl:px-[30px] xl:pb-28 xl:pt-8">
+        <div className="relative flex flex-1 flex-col overflow-x-clip px-5 pb-6 sm:px-8 xl:px-[30px] xl:pb-28">
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 overflow-hidden"
             >
-                <div className="absolute right-[-48px] top-[34px] h-[168px] w-[168px] rounded-full bg-sun sm:right-[-55px] sm:top-[48px] sm:h-[230px] sm:w-[230px] xl:right-[-70px] xl:top-[74px] xl:h-[340px] xl:w-[340px]" />
-                <div className="decor-slab absolute left-[38%] top-[150px] hidden h-[250px] w-[360px] rotate-[-9deg] bg-pink lg:block" />
+                <div className="absolute right-[-48px] top-[8px] h-[168px] w-[168px] rounded-full bg-sun sm:right-[-55px] sm:top-[10px] sm:h-[230px] sm:w-[230px] xl:right-[-70px] xl:top-[8px] xl:h-[340px] xl:w-[340px]" />
+                <div className="decor-slab absolute left-[38%] top-[120px] hidden h-[250px] w-[360px] rotate-[-9deg] bg-pink lg:block" />
             </div>
 
-            <div className="relative z-10">
-                <h1
-                    className={`paper-rise rise-1 font-display uppercase leading-[0.82] tracking-[-0.015em] text-blue dark:text-[#dce6ff] ${titleSize}`}
-                    style={{
-                        textShadow:
-                            "0.05em 0.04em 0 var(--display-shadow-pink)",
-                    }}
-                >
-                    <span key={project._id} className="ink-swap block">
-                        {copy.shortName}
-                    </span>
-                </h1>
-                <div className="mt-1.5 flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
-                    <p
-                        key={`sub-${project._id}`}
-                        className="ink-swap relative z-10 min-w-0 font-display text-[clamp(1.9rem,3.4vw,3rem)] uppercase leading-[0.95] tracking-[0.005em] text-berry"
-                        style={{
-                            textShadow:
-                                "3px 2px 0 var(--display-shadow-blue)",
-                        }}
-                    >
-                        {copy.subline}
-                    </p>
-                    <button
-                        ref={openNotesButtonRef}
-                        type="button"
-                        onClick={onOpenNotes}
-                        className="group inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 border-[2.5px] border-blue bg-blue px-4 py-2.5 font-display text-[20px] uppercase leading-none tracking-[0.02em] text-paper shadow-[4px_4px_0_var(--color-pink)] transition-colors hover:bg-ink sm:w-auto"
-                    >
-                        Read the notes
-                        <ArrowRight
-                            aria-hidden="true"
-                            className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1"
-                            strokeWidth={2.75}
-                        />
-                    </button>
-                </div>
-            </div>
-
-            <div className="relative z-10 mt-6 grid flex-1 content-start gap-6 sm:mt-7 xl:mt-8 xl:grid-cols-[minmax(0,1fr)_216px] xl:gap-x-6 xl:gap-y-0">
+            <div className="relative z-10 grid flex-1 content-start gap-6 xl:grid-cols-[minmax(0,1fr)_216px] xl:gap-x-6 xl:gap-y-0">
                 <div className="paper-rise rise-2 min-w-0">
                     <CoverPlate project={project} copy={copy} />
                 </div>

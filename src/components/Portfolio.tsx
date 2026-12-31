@@ -13,6 +13,7 @@ import {
     workCopy,
     type DomainFilter,
 } from "@/lib/work";
+import { StageHeader } from "@/components/StageHeader";
 import { WorkStage } from "@/components/WorkStage";
 import { ProjectIndex } from "@/components/ProjectIndex";
 import { ProjectNotes } from "@/components/ProjectNotes";
@@ -41,8 +42,7 @@ export function Portfolio({
     const [domain, setDomain] = useState<DomainFilter>("all");
     const [selectedId, setSelectedId] = useState(firstProjectId);
     const [notesOpen, setNotesOpen] = useState(false);
-    const readNotesRef = useRef<HTMLButtonElement | null>(null);
-    const backNotesRef = useRef<HTMLButtonElement | null>(null);
+    const stageActionRef = useRef<HTMLButtonElement | null>(null);
 
     const filteredProjects = useMemo(
         () =>
@@ -73,29 +73,23 @@ export function Portfolio({
         });
     }, []);
 
-    const focusBackNotes = useCallback(() => {
+    const focusStageAction = useCallback(() => {
         window.requestAnimationFrame(() => {
-            backNotesRef.current?.focus({ preventScroll: true });
-        });
-    }, []);
-
-    const focusReadNotes = useCallback(() => {
-        window.requestAnimationFrame(() => {
-            readNotesRef.current?.focus({ preventScroll: true });
+            stageActionRef.current?.focus({ preventScroll: true });
         });
     }, []);
 
     const handleOpenNotes = useCallback(() => {
         setNotesOpen(true);
-        focusBackNotes();
+        focusStageAction();
         scrollWorkTop();
-    }, [focusBackNotes, scrollWorkTop]);
+    }, [focusStageAction, scrollWorkTop]);
 
     const handleCloseNotes = useCallback(() => {
         setNotesOpen(false);
-        focusReadNotes();
+        focusStageAction();
         scrollWorkTop();
-    }, [focusReadNotes, scrollWorkTop]);
+    }, [focusStageAction, scrollWorkTop]);
 
     const handleDomainChange = useCallback(
         (nextDomain: DomainFilter) => {
@@ -113,12 +107,12 @@ export function Portfolio({
             setSelectedId(nextId);
             if (notesOpen && nextId !== selectedProjectId) {
                 setNotesOpen(false);
-                focusReadNotes();
+                focusStageAction();
                 scrollWorkTop();
             }
         },
         [
-            focusReadNotes,
+            focusStageAction,
             notesOpen,
             projects,
             scrollWorkTop,
@@ -142,7 +136,7 @@ export function Portfolio({
             if (event.key === "Escape") {
                 if (notesOpen) {
                     setNotesOpen(false);
-                    focusReadNotes();
+                    focusStageAction();
                     scrollWorkTop();
                     return;
                 }
@@ -177,7 +171,7 @@ export function Portfolio({
 
             if (notesOpen && nextProject._id !== selectedProjectId) {
                 setNotesOpen(false);
-                if (!fromRow) focusReadNotes();
+                if (!fromRow) focusStageAction();
                 scrollWorkTop();
             }
 
@@ -197,7 +191,7 @@ export function Portfolio({
         domain,
         filteredProjects,
         firstProjectId,
-        focusReadNotes,
+        focusStageAction,
         notesOpen,
         scrollWorkTop,
         selectedId,
@@ -209,11 +203,11 @@ export function Portfolio({
             setSelectedId(id);
             if (notesOpen && id !== selectedProjectId) {
                 setNotesOpen(false);
-                focusReadNotes();
+                focusStageAction();
             }
             scrollWorkTop();
         },
-        [focusReadNotes, notesOpen, scrollWorkTop, selectedProjectId],
+        [focusStageAction, notesOpen, scrollWorkTop, selectedProjectId],
     );
 
     if (!selectedProject) return null;
@@ -388,46 +382,53 @@ export function Portfolio({
                     aria-label="Selected work"
                     className="relative min-w-0 overflow-clip xl:min-h-screen"
                 >
-                    <div className="stage-scene relative">
-                        <div
-                            className={`stage-card relative ${
-                                notesOpen ? "is-flipped" : ""
-                            }`}
-                        >
-                            <div
-                                className={`stage-face stage-face-front ${
-                                    notesOpen
-                                        ? "pointer-events-none absolute inset-x-0 top-0"
-                                        : "relative"
-                                }`}
-                                aria-hidden={notesOpen}
-                                inert={notesOpen}
-                            >
-                                <WorkStage
-                                    project={selectedProject}
-                                    copy={selectedCopy}
-                                    onOpenNotes={handleOpenNotes}
-                                    openNotesButtonRef={readNotesRef}
-                                />
-                            </div>
+                    <div className="relative flex flex-col xl:min-h-screen">
+                        <StageHeader
+                            project={selectedProject}
+                            copy={selectedCopy}
+                            notesOpen={notesOpen}
+                            onOpenNotes={handleOpenNotes}
+                            onCloseNotes={handleCloseNotes}
+                            actionButtonRef={stageActionRef}
+                        />
 
+                        <div className="stage-scene relative flex flex-1 flex-col">
                             <div
-                                className={`stage-face stage-face-back ${
-                                    notesOpen
-                                        ? "relative"
-                                        : "pointer-events-none absolute inset-x-0 top-0"
+                                className={`stage-card relative flex flex-1 flex-col ${
+                                    notesOpen ? "is-flipped" : ""
                                 }`}
-                                aria-hidden={!notesOpen}
-                                inert={!notesOpen}
                             >
-                                <ProjectNotes
-                                    project={selectedProject}
-                                    copy={selectedCopy}
-                                    index={selectedIndex}
-                                    total={projects.length}
-                                    onBack={handleCloseNotes}
-                                    backButtonRef={backNotesRef}
-                                />
+                                <div
+                                    className={`stage-face stage-face-front flex flex-col ${
+                                        notesOpen
+                                            ? "pointer-events-none absolute inset-x-0 top-0"
+                                            : "relative flex-1"
+                                    }`}
+                                    aria-hidden={notesOpen}
+                                    inert={notesOpen}
+                                >
+                                    <WorkStage
+                                        project={selectedProject}
+                                        copy={selectedCopy}
+                                    />
+                                </div>
+
+                                <div
+                                    className={`stage-face stage-face-back flex flex-col ${
+                                        notesOpen
+                                            ? "relative flex-1"
+                                            : "pointer-events-none absolute inset-x-0 top-0"
+                                    }`}
+                                    aria-hidden={!notesOpen}
+                                    inert={!notesOpen}
+                                >
+                                    <ProjectNotes
+                                        project={selectedProject}
+                                        copy={selectedCopy}
+                                        index={selectedIndex}
+                                        total={projects.length}
+                                    />
+                                </div>
                             </div>
                         </div>
                     </div>

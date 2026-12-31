@@ -1,5 +1,4 @@
-import type { RefObject } from "react";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/data";
 import {
     domainMeta,
@@ -13,8 +12,6 @@ type ProjectNotesProps = {
     copy: WorkCopy;
     index: number;
     total: number;
-    onBack: () => void;
-    backButtonRef: RefObject<HTMLButtonElement | null>;
 };
 
 export function ProjectNotes({
@@ -22,8 +19,6 @@ export function ProjectNotes({
     copy,
     index,
     total,
-    onBack,
-    backButtonRef,
 }: ProjectNotesProps) {
     const period = formatPeriod(project.startDate, project.endDate);
     const domain = domainMeta[getProjectDomain(project)];
@@ -31,8 +26,8 @@ export function ProjectNotes({
     return (
         <section
             id="notes"
-            aria-labelledby="notes-title"
-            className="relative flex min-h-full flex-col overflow-x-clip bg-paper px-5 pb-8 pt-5 sm:px-8 sm:pt-6 xl:min-h-screen xl:px-[30px] xl:pb-28 xl:pt-8"
+            aria-label={`Notes for ${project.name}`}
+            className="relative flex flex-1 flex-col overflow-x-clip bg-paper px-5 pb-8 sm:px-8 xl:px-[30px] xl:pb-28"
         >
             <div className="flex items-center justify-between gap-3">
                 <p className="font-mono text-[10px] font-bold uppercase leading-none tracking-[0.06em] text-blue tabular-nums">
@@ -40,33 +35,8 @@ export function ProjectNotes({
                 </p>
             </div>
 
-            <div className="ink-swap">
-                <h2
-                    id="notes-title"
-                    className="mt-5 max-w-[18ch] font-display text-[clamp(2.6rem,4.8vw,4.5rem)] uppercase leading-[0.9] tracking-[-0.005em] text-blue dark:text-[#dce6ff]"
-                >
-                    {project.name}
-                </h2>
-                <div className="mt-2.5 flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
-                    <p className="relative z-10 min-w-0 font-display text-[clamp(1.2rem,2vw,1.65rem)] uppercase leading-none tracking-[0.015em] text-berry">
-                        {copy.subline}
-                    </p>
-                    <button
-                        ref={backButtonRef}
-                        type="button"
-                        onClick={onBack}
-                        className="group inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 border-[2.5px] border-blue bg-blue px-4 py-2.5 font-display text-[20px] uppercase leading-none tracking-[0.02em] text-paper shadow-[4px_4px_0_var(--color-pink)] transition-colors hover:bg-ink sm:w-auto"
-                    >
-                        <ArrowLeft
-                            aria-hidden="true"
-                            className="h-5 w-5 transition-transform duration-200 group-hover:-translate-x-1"
-                            strokeWidth={2.75}
-                        />
-                        Back
-                    </button>
-                </div>
-
-                <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[10.5px] font-bold uppercase leading-none tracking-[0.05em]">
+            <div className="ink-swap mt-5">
+                <div className="flex flex-wrap items-center gap-2 font-mono text-[10.5px] font-bold uppercase leading-none tracking-[0.05em]">
                     <span className="border-[1.8px] border-blue bg-paper-bright px-2.5 py-1.5 text-blue tabular-nums">
                         {period}
                     </span>
@@ -86,9 +56,9 @@ export function ProjectNotes({
 
                 <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_250px]">
                     <div className="min-w-0">
-                        <h3 className="border-b-2 border-blue pb-1.5 font-mono text-[11px] font-bold uppercase leading-none tracking-[0.12em] text-blue">
+                        <h2 className="border-b-2 border-blue pb-1.5 font-mono text-[11px] font-bold uppercase leading-none tracking-[0.12em] text-blue">
                             How it was built
-                        </h3>
+                        </h2>
                         <dl className="divide-y-[1.5px] divide-blue/30">
                             {copy.bullets.map((bullet) => (
                                 <div
@@ -107,9 +77,9 @@ export function ProjectNotes({
                     </div>
 
                     <aside className="print-surface self-start border-[2.5px] border-blue bg-sun p-4 text-ink shadow-[5px_5px_0_var(--color-pink)]">
-                        <h3 className="font-display text-[27px] uppercase leading-none text-blue">
+                        <h2 className="font-display text-[27px] uppercase leading-none text-blue">
                             Fact sheet
-                        </h3>
+                        </h2>
                         <dl className="mt-3.5 space-y-3 text-[13.5px] leading-[1.45]">
                             <div>
                                 <dt className="font-mono text-[9.5px] font-bold uppercase leading-none tracking-[0.1em]">
