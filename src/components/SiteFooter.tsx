@@ -57,9 +57,7 @@ export function SiteFooter({
                         ))}
                     </div>
                     <p className="mt-3">
-                        Set in Anton, Archivo &amp; Courier Prime.
-                        <br />
-                        Two inks on warm paper · © {year} {name}
+                        © {year} {name}
                     </p>
                 </div>
             </div>
