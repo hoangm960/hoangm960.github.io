@@ -1,63 +1,70 @@
 # Portfolio
 
-Personal portfolio website built with modern web technologies to showcase my projects, skills, and experience as a Full-stack Developer.
+Personal portfolio for **Hoang Nhat Minh**, a full-stack developer. The site puts the work first: a project stage with real captures and proof, a filterable project index, flip-to-Notes project details, a skills list, and direct contact links.
 
-## Technologies
+Built as a static Next.js export. There is no backend, database, or CMS.
 
-- **Frontend**: React, Next.js, TypeScript, TailwindCSS, Framer Motion, Three.js
-- **Backend**: Node.js, Express.js
-- **Database**: MongoDB, Firebase, PostgreSQL, MySQL
-- **CMS**: Sanity
-- **Tools**: Git, Vite, Vercel
+## Features
+
+- Work-first project stage with a cover plate and proof cards
+- Flip stage to project Notes (lead, build bullets, fact sheet)
+- Domain filters (`All`, `Web`, `AI / DSP`, `Systems`) inferred from project data
+- Keyboard navigation: arrow keys cycle projects, `Escape` closes Notes or resets filters
+- Skills, contact via copy-to-clipboard email / `mailto` / social links
+- Dark and light themes
+- Reduced-motion support and responsive layout
+
+## Stack
+
+- Next.js 16 (App Router, static export)
+- React 19, TypeScript
+- Tailwind CSS 4
+- Framer Motion
+- lucide-react icons and `@iconify/react` for skill icons
 
 ## Getting Started
 
-### Frontend
+Requires Node.js 20+ and npm.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the portfolio.
+Open [http://localhost:3000](http://localhost:3000).
 
-### CMS Content Management
-
-This portfolio uses **Sanity** as a headless CMS. You can modify content without touching code.
-
-#### Run Sanity Studio locally
+Other scripts:
 
 ```bash
-cd studio-portfolio
-npm install
-npm run dev
+npm run lint
+npm run build
 ```
 
-Then open [http://localhost:3333](http://localhost:3333) in your browser.
+The static site builds to `out/`. CI uses `npm ci`; ignore `bun.lock`.
 
-#### Content you can modify
+## Editing Content
 
-- **Personal Info** — name, role, bio, avatar, location, contact details
-- **Projects** — title, description, tech stack, GitHub/live URLs, dates
-- **Skills** — categories and individual skills with icons
-- **Social Links** — GitHub, LinkedIn, Facebook, email
+- Profile, projects, skills, and social links: `src/lib/data.ts`
+- Per-project display copy, proof cards, Notes, and media/diagram specs: `src/lib/work-a.ts`, `src/lib/work-b.ts`, `src/lib/work-c.ts`, merged in `src/lib/work.ts`
+- Every project `_id` in `data.ts` needs a matching `WorkCopy` entry
+- Domain filters are inferred from `techStack` and `description` in `getProjectDomain()` (`src/lib/work.ts`), not stored explicitly, so editing a stack string can reclassify a project
+- Use only real captures, photos, or clearly labelled factual diagrams. Do not invent screenshots, metrics, logos, clients, or testimonials
 
-## Environment Variables
+## Project Structure
 
-### Frontend (`.env.local`)
-
-```env
-NEXT_PUBLIC_SANITY_PROJECT_ID=your_project_id
-NEXT_PUBLIC_SANITY_DATASET=production
-NEXT_PUBLIC_SANITY_API_VERSION=2024-01-01
+```text
+src/app/          Next.js layout, page, and global styles/tokens
+src/components/   Portfolio shell, stage, Notes, index, skills, contact, theme toggle
+src/lib/          Content data, WorkCopy files, and domain/format helpers
+public/           Avatar images and project captures (served statically)
 ```
 
-### Sanity Studio (`studio-portfolio/.env`)
+## Deployment
 
-Copy from `studio-portfolio/.env.example`:
+Pushing to the `production` branch deploys the static site to GitHub Pages via `.github/workflows/deploy.yml`.
 
-```env
-SANITY_PROJECT_ID=your_project_id
-SANITY_DATASET=production
-SANITY_WRITE_TOKEN=your_write_token
-```
+## Reference Docs
+
+- `PRODUCT.md` — product goals, content rules, constraints
+- `DESIGN.md` — visual system, layout, motion, and component specs
+- `AGENTS.md` — contributor workflow and invariants
