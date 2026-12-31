@@ -61,7 +61,7 @@ export function ContactSection({
         <section
             id="contact"
             aria-labelledby="contact-title"
-            className="relative overflow-x-clip border-t-[3px] border-blue bg-sun"
+            className="relative overflow-x-clip border-t-[3px] border-blue bg-sun dark:bg-paper"
         >
             <div
                 aria-hidden="true"
@@ -78,8 +78,11 @@ export function ContactSection({
                     <div className="min-w-0">
                         <h2
                             id="contact-title"
-                            className="font-display text-[clamp(3.4rem,6vw,6rem)] uppercase leading-[0.85] tracking-[-0.01em] text-blue"
-                            style={{ textShadow: "5px 4px 0 #ff3ea5" }}
+                            className="font-display text-[clamp(3.4rem,6vw,6rem)] uppercase leading-[0.85] tracking-[-0.01em] text-blue dark:text-[#dce6ff]"
+                            style={{
+                                textShadow:
+                                    "5px 4px 0 var(--display-shadow-pink)",
+                            }}
                         >
                             Say hello.
                         </h2>
@@ -90,7 +93,7 @@ export function ContactSection({
                             Minh City.
                         </p>
 
-                        <div className="mt-7 border-[3px] border-blue bg-paper-bright p-4 text-ink shadow-[6px_6px_0_#ff3ea5] sm:p-5">
+                        <div className="mt-7 border-[3px] border-blue bg-paper-bright p-4 text-ink shadow-[6px_6px_0_var(--color-pink)] sm:p-5">
                             <p className="font-mono text-[10px] font-bold uppercase leading-none tracking-[0.12em] text-berry">
                                 Email
                             </p>
@@ -203,7 +206,7 @@ export function ContactSection({
                                 aria-hidden="true"
                                 className="absolute inset-0 translate-x-[8px] translate-y-[8px] bg-blue"
                             />
-                            <div className="relative z-10 border-[3px] border-blue bg-paper-bright shadow-[0_12px_26px_rgba(17,22,77,0.18)]">
+                            <div className="portrait-shadow relative z-10 border-[3px] border-blue bg-paper-bright">
                                 <div className="flex h-[30px] items-center justify-between gap-2 border-b-2 border-blue px-2.5 font-mono text-[9px] font-bold uppercase leading-none tracking-[0.06em] text-blue">
                                     <span>Minh · District 7</span>
                                     <span className="text-berry">HCMC</span>

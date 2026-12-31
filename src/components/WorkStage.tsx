@@ -34,13 +34,16 @@ export function WorkStage({
                 className="pointer-events-none absolute inset-0 overflow-hidden"
             >
                 <div className="absolute right-[-48px] top-[34px] h-[168px] w-[168px] rounded-full bg-sun sm:right-[-55px] sm:top-[48px] sm:h-[230px] sm:w-[230px] xl:right-[-70px] xl:top-[74px] xl:h-[340px] xl:w-[340px]" />
-                <div className="absolute left-[38%] top-[150px] hidden h-[250px] w-[360px] rotate-[-9deg] bg-pink opacity-90 mix-blend-multiply lg:block" />
+                <div className="decor-slab absolute left-[38%] top-[150px] hidden h-[250px] w-[360px] rotate-[-9deg] bg-pink lg:block" />
             </div>
 
             <div className="relative z-10">
                 <h1
-                    className={`paper-rise rise-1 font-display uppercase leading-[0.82] tracking-[-0.015em] text-blue ${titleSize}`}
-                    style={{ textShadow: "0.05em 0.04em 0 #ff3ea5" }}
+                    className={`paper-rise rise-1 font-display uppercase leading-[0.82] tracking-[-0.015em] text-blue dark:text-[#dce6ff] ${titleSize}`}
+                    style={{
+                        textShadow:
+                            "0.05em 0.04em 0 var(--display-shadow-pink)",
+                    }}
                 >
                     <span key={project._id} className="ink-swap block">
                         {copy.shortName}
@@ -50,7 +53,10 @@ export function WorkStage({
                     <p
                         key={`sub-${project._id}`}
                         className="ink-swap relative z-10 min-w-0 font-display text-[clamp(1.9rem,3.4vw,3rem)] uppercase leading-[0.95] tracking-[0.005em] text-berry"
-                        style={{ textShadow: "3px 2px 0 #1e3fff" }}
+                        style={{
+                            textShadow:
+                                "3px 2px 0 var(--display-shadow-blue)",
+                        }}
                     >
                         {copy.subline}
                     </p>
@@ -58,7 +64,7 @@ export function WorkStage({
                         ref={openNotesButtonRef}
                         type="button"
                         onClick={onOpenNotes}
-                        className="group inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 border-[2.5px] border-blue bg-blue px-4 py-2.5 font-display text-[20px] uppercase leading-none tracking-[0.02em] text-paper shadow-[4px_4px_0_#ff3ea5] transition-colors hover:bg-ink sm:w-auto"
+                        className="group inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 border-[2.5px] border-blue bg-blue px-4 py-2.5 font-display text-[20px] uppercase leading-none tracking-[0.02em] text-paper shadow-[4px_4px_0_var(--color-pink)] transition-colors hover:bg-ink sm:w-auto"
                     >
                         Read the notes
                         <ArrowRight
@@ -76,7 +82,7 @@ export function WorkStage({
                 </div>
 
                 <div className="paper-rise rise-3 flex min-w-0 flex-col gap-2.5 xl:mt-8">
-                    <article className="border-[2.5px] border-blue bg-sun p-3 text-ink shadow-[4px_4px_0_#ff3ea5]">
+                    <article className="print-surface border-[2.5px] border-blue bg-sun p-3 text-ink shadow-[4px_4px_0_var(--color-pink)]">
                         <p className="font-mono text-[9.5px] font-bold uppercase leading-none tracking-[0.12em]">
                             What it does
                         </p>
@@ -88,7 +94,7 @@ export function WorkStage({
                         </p>
                     </article>
 
-                    <article className="relative isolate overflow-hidden border-[2.5px] border-blue bg-pink p-3 text-ink shadow-[4px_4px_0_#1e3fff]">
+                    <article className="print-surface relative isolate overflow-hidden border-[2.5px] border-blue bg-pink p-3 text-ink shadow-[4px_4px_0_var(--color-blue)]">
                         <div
                             aria-hidden="true"
                             className="halftone-ink pointer-events-none absolute inset-0 -z-10 opacity-[0.18] mix-blend-multiply"
@@ -156,7 +162,7 @@ export function WorkStage({
                         </p>
                     )}
 
-                    <article className="border-[2.5px] border-blue bg-paper-bright p-3 text-ink shadow-[4px_4px_0_#ff3ea5]">
+                    <article className="border-[2.5px] border-blue bg-paper-bright p-3 text-ink shadow-[4px_4px_0_var(--color-pink)]">
                         <p className="font-mono text-[9.5px] font-bold uppercase leading-none tracking-[0.12em] text-berry">
                             Stack
                         </p>

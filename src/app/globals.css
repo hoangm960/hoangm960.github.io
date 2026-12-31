@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
     --color-paper: #fff6e8;
     --color-paper-bright: #fffdf8;
@@ -7,6 +9,7 @@
     --color-berry: #a81264;
     --color-blue: #1e3fff;
     --color-sun: #ffd12a;
+    --color-wash: #ffd12a;
     --color-ink: #11164d;
     --color-deep: #0b103a;
 
@@ -15,6 +18,56 @@
     --font-mono: var(--font-courier), "Courier New", monospace;
 
     --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+    color-scheme: light;
+    --dot-ink: rgba(17, 22, 77, 0.075);
+    --dot-pink: rgba(255, 62, 165, 0.085);
+    --halftone-ink-color: rgba(17, 22, 77, 0.28);
+    --halftone-blue-color: rgba(30, 63, 255, 0.35);
+    --halftone-pink-color: rgba(255, 62, 165, 0.55);
+    --halftone-paper-color: rgba(255, 246, 232, 0.62);
+    --display-shadow-pink: #ff3ea5;
+    --display-shadow-blue: #1e3fff;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-paper: #0b103a;
+    --color-paper-bright: #141a4d;
+    --color-ink: #fff6e8;
+    --color-blue: #8497ff;
+    --color-berry: #f78fc1;
+    --color-pink: #f56ab3;
+    --color-wash: #2a3a9a;
+    --color-deep: #060a24;
+    --dot-ink: rgba(255, 246, 232, 0.075);
+    --dot-pink: rgba(245, 106, 179, 0.15);
+    --halftone-ink-color: rgba(255, 246, 232, 0.15);
+    --halftone-blue-color: rgba(132, 151, 255, 0.34);
+    --display-shadow-pink: #8a2f79;
+    --display-shadow-blue: #34418f;
+}
+
+/* Light-print scope for fluorescent sun/pink blocks that stay printed as-is at night. */
+:root[data-theme="dark"] .print-surface {
+    color-scheme: light;
+    --color-paper: #fff6e8;
+    --color-paper-bright: #fffdf8;
+    --color-ink: #11164d;
+    --color-blue: #1e3fff;
+    --color-berry: #a81264;
+    --color-pink: #ff3ea5;
+    --color-sun: #ffd12a;
+    --color-wash: #ffd12a;
+    --color-deep: #0b103a;
+    --halftone-ink-color: rgba(17, 22, 77, 0.28);
+    --halftone-blue-color: rgba(30, 63, 255, 0.35);
+    --halftone-pink-color: rgba(255, 62, 165, 0.55);
+    --halftone-paper-color: rgba(255, 246, 232, 0.62);
+    --display-shadow-pink: #ff3ea5;
+    --display-shadow-blue: #1e3fff;
 }
 
 @layer base {
@@ -30,12 +83,12 @@
         background-image:
             radial-gradient(
                 circle at 30% 40%,
-                rgba(17, 22, 77, 0.075) 0 0.8px,
+                var(--dot-ink) 0 0.8px,
                 transparent 1.1px
             ),
             radial-gradient(
                 circle at 70% 70%,
-                rgba(255, 62, 165, 0.085) 0 0.8px,
+                var(--dot-pink) 0 0.8px,
                 transparent 1.1px
             );
         background-size:
@@ -68,9 +121,17 @@
         outline-color: var(--color-paper);
     }
 
+    :root[data-theme="dark"] .on-ink :focus-visible {
+        outline-color: var(--color-ink);
+    }
+
     ::selection {
         background-color: var(--color-pink);
         color: var(--color-ink);
+    }
+
+    :root[data-theme="dark"] ::selection {
+        color: #11164d;
     }
 }
 
@@ -97,7 +158,7 @@
 .halftone-pink {
     background-image: radial-gradient(
         circle,
-        rgba(255, 62, 165, 0.55) 0 1.2px,
+        var(--halftone-pink-color) 0 1.2px,
         transparent 1.6px
     );
     background-size: 8px 8px;
@@ -106,7 +167,7 @@
 .halftone-blue {
     background-image: radial-gradient(
         circle,
-        rgba(30, 63, 255, 0.35) 0 1.2px,
+        var(--halftone-blue-color) 0 1.2px,
         transparent 1.6px
     );
     background-size: 8px 8px;
@@ -115,7 +176,7 @@
 .halftone-ink {
     background-image: radial-gradient(
         circle,
-        rgba(17, 22, 77, 0.28) 0 1.2px,
+        var(--halftone-ink-color) 0 1.2px,
         transparent 1.6px
     );
     background-size: 8px 8px;
@@ -124,10 +185,36 @@
 .halftone-paper {
     background-image: radial-gradient(
         circle,
-        rgba(255, 246, 232, 0.62) 0 1.05px,
+        var(--halftone-paper-color) 0 1.05px,
         transparent 1.5px
     );
     background-size: 9px 9px;
+}
+
+.plate-shadow {
+    box-shadow: 0 10px 24px rgba(17, 22, 77, 0.16);
+}
+
+.portrait-shadow {
+    box-shadow: 0 12px 26px rgba(17, 22, 77, 0.18);
+}
+
+:root[data-theme="dark"] .plate-shadow {
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-theme="dark"] .portrait-shadow {
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+}
+
+.decor-slab {
+    mix-blend-mode: multiply;
+    opacity: 0.9;
+}
+
+:root[data-theme="dark"] .decor-slab {
+    mix-blend-mode: normal;
+    opacity: 0.3;
 }
 
 .press-grain {

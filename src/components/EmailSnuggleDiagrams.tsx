@@ -1,8 +1,10 @@
-const BLUE = "#1e3fff";
-const INK = "#11164d";
-const PAPER = "#fff6e8";
-const PINK = "#ff3ea5";
-const SUN = "#ffd12a";
+const BLUE = "var(--color-blue)";
+const INK = "var(--color-ink)";
+const PAPER = "var(--color-paper)";
+const PINK = "var(--color-pink)";
+const SUN = "var(--color-sun)";
+const ON_INK = "#11164d";
+const PRINT_BLUE = "#1e3fff";
 
 export function EmailDiagram() {
     return (
@@ -12,14 +14,14 @@ export function EmailDiagram() {
             role="img"
             aria-label="Three-service map: React SPA, FastAPI backend, and LangGraph agent server, with two WebSocket streams and a human approval gate."
         >
-            <rect x="24" y="48" width="144" height="126" fill={PINK} stroke={BLUE} strokeWidth="3" />
-            <text x="96" y="94" textAnchor="middle" className="font-display" fontSize="28" fill={INK}>
+            <rect x="24" y="48" width="144" height="126" fill={PINK} stroke={PRINT_BLUE} strokeWidth="3" />
+            <text x="96" y="94" textAnchor="middle" className="font-display" fontSize="28" fill={ON_INK}>
                 REACT
             </text>
-            <text x="96" y="124" textAnchor="middle" className="font-display" fontSize="28" fill={INK}>
+            <text x="96" y="124" textAnchor="middle" className="font-display" fontSize="28" fill={ON_INK}>
                 SPA
             </text>
-            <text x="96" y="152" textAnchor="middle" className="font-mono" fontWeight="700" fontSize="14" fill={INK}>
+            <text x="96" y="152" textAnchor="middle" className="font-mono" fontWeight="700" fontSize="14" fill={ON_INK}>
                 TypeScript
             </text>
 
@@ -40,14 +42,14 @@ export function EmailDiagram() {
             <path d="M380 110 H418 M408 102 L418 110 L408 118" stroke={BLUE} strokeWidth="4" fill="none" />
             <path d="M418 110 H380 M390 102 L380 110 L390 118" stroke={BLUE} strokeWidth="4" fill="none" />
 
-            <rect x="432" y="48" width="144" height="126" fill={SUN} stroke={BLUE} strokeWidth="3" />
-            <text x="504" y="92" textAnchor="middle" className="font-display" fontSize="26" fill={INK}>
+            <rect x="432" y="48" width="144" height="126" fill={SUN} stroke={PRINT_BLUE} strokeWidth="3" />
+            <text x="504" y="92" textAnchor="middle" className="font-display" fontSize="26" fill={ON_INK}>
                 LANGGRAPH
             </text>
-            <text x="504" y="122" textAnchor="middle" className="font-display" fontSize="24" fill={INK}>
+            <text x="504" y="122" textAnchor="middle" className="font-display" fontSize="24" fill={ON_INK}>
                 18 TOOLS
             </text>
-            <text x="504" y="150" textAnchor="middle" className="font-mono" fontWeight="700" fontSize="13" fill={INK}>
+            <text x="504" y="150" textAnchor="middle" className="font-mono" fontWeight="700" fontSize="13" fill={ON_INK}>
                 Gemini ReAct
             </text>
 
@@ -55,8 +57,8 @@ export function EmailDiagram() {
             <text x="44" y="258" className="font-display" fontSize="25" fill={BLUE}>
                 HUMAN APPROVAL GATE
             </text>
-            <rect x="418" y="235" width="142" height="32" fill={PINK} stroke={BLUE} strokeWidth="2" />
-            <text x="489" y="256" textAnchor="middle" className="font-mono" fontWeight="700" fontSize="14" fill={INK}>
+            <rect x="418" y="235" width="142" height="32" fill={PINK} stroke={PRINT_BLUE} strokeWidth="2" />
+            <text x="489" y="256" textAnchor="middle" className="font-mono" fontWeight="700" fontSize="14" fill={ON_INK}>
                 2 WS STREAMS
             </text>
         </svg>
@@ -65,10 +67,10 @@ export function EmailDiagram() {
 
 export function SnuggleDiagram() {
     const steps = [
-        { x: 24, fill: BLUE, title: [["eKYC", 32]], sub: "Identity", color: PAPER },
-        { x: 168, fill: SUN, title: [["6-DIGIT", 26], ["OTP", 28]], sub: "Email check", color: INK },
-        { x: 312, fill: PINK, title: [["ADMIN", 28], ["REVIEW", 28]], sub: "RBAC", color: INK },
-        { x: 456, fill: PAPER, title: [["PDF", 28], ["CONTRACT", 22]], sub: "Dual e-sign", color: BLUE },
+        { x: 24, fill: BLUE, stroke: BLUE, title: [["eKYC", 32]], sub: "Identity", color: PAPER },
+        { x: 168, fill: SUN, stroke: PRINT_BLUE, title: [["6-DIGIT", 26], ["OTP", 28]], sub: "Email check", color: ON_INK },
+        { x: 312, fill: PINK, stroke: PRINT_BLUE, title: [["ADMIN", 28], ["REVIEW", 28]], sub: "RBAC", color: ON_INK },
+        { x: 456, fill: PAPER, stroke: BLUE, title: [["PDF", 28], ["CONTRACT", 22]], sub: "Dual e-sign", color: BLUE },
     ];
 
     return (
@@ -86,7 +88,7 @@ export function SnuggleDiagram() {
                         width="120"
                         height="152"
                         fill={step.fill}
-                        stroke={BLUE}
+                        stroke={step.stroke}
                         strokeWidth="3"
                     />
                     {step.title.map(([label, size], line) => (

@@ -19,6 +19,7 @@ import { ProjectNotes } from "@/components/ProjectNotes";
 import { SkillsSection } from "@/components/SkillsSection";
 import { ContactSection } from "@/components/ContactSection";
 import { SiteFooter } from "@/components/SiteFooter";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 type PortfolioProps = {
     personalInfo: PersonalInfo;
@@ -269,8 +270,13 @@ export function Portfolio({
                         </nav>
                     </div>
                     <div className="flex items-center justify-between gap-2 border-t-2 border-blue px-5 py-1.5 font-mono text-[9.5px] font-bold uppercase leading-none tracking-[0.06em] text-blue sm:px-8">
-                        <span>Full-stack Developer</span>
-                        <span>District 7, HCMC</span>
+                        <span className="min-w-0 truncate">
+                            Full-stack Developer
+                        </span>
+                        <span className="flex shrink-0 items-center gap-3">
+                            <span>District 7, HCMC</span>
+                            <ThemeToggle compact />
+                        </span>
                     </div>
                 </header>
 
@@ -318,13 +324,13 @@ export function Portfolio({
                         </a>
                     </nav>
 
-                    <div
-                        aria-hidden="true"
-                        className="mt-8 flex gap-2"
-                    >
-                        <span className="block h-3 w-3 rounded-full bg-pink" />
-                        <span className="block h-3 w-3 rounded-full bg-blue" />
-                        <span className="block h-3 w-3 rounded-full bg-sun" />
+                    <div className="mt-8 flex items-center justify-between gap-2">
+                        <div aria-hidden="true" className="flex gap-2">
+                            <span className="block h-3 w-3 rounded-full bg-pink" />
+                            <span className="block h-3 w-3 rounded-full bg-blue" />
+                            <span className="block h-3 w-3 rounded-full bg-sun" />
+                        </div>
+                        <ThemeToggle />
                     </div>
                     <p className="mt-2.5 font-mono text-[10px] font-bold uppercase leading-[1.65] tracking-[0.04em] text-blue">
                         One grey mouse
@@ -334,7 +340,7 @@ export function Portfolio({
                         across web, AI &amp; hardware.
                     </p>
 
-                    <div className="mt-auto -rotate-[1.4deg] border-[2.5px] border-blue bg-sun p-3 text-ink shadow-[4px_4px_0_#ff3ea5]">
+                    <div className="print-surface mt-auto -rotate-[1.4deg] border-[2.5px] border-blue bg-sun p-3 text-ink shadow-[4px_4px_0_var(--color-pink)]">
                         <a
                             href="#contact"
                             className="inline-flex items-center gap-1.5 font-display text-[24px] uppercase leading-none text-ink hover:text-blue"

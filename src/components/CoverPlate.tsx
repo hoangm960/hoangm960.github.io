@@ -45,7 +45,7 @@ export function CoverPlate({
                 aria-hidden="true"
                 className="plate-layer-blue absolute inset-0 bg-blue"
             />
-            <div className="relative z-10 border-[3px] border-blue bg-paper-bright shadow-[0_10px_24px_rgba(17,22,77,0.16)]">
+            <div className="plate-shadow relative z-10 border-[3px] border-blue bg-paper-bright">
                 <div className="flex h-[34px] items-center justify-between gap-3 border-b-2 border-blue px-3 font-mono text-[9px] font-bold uppercase leading-none tracking-[0.06em] sm:text-[10.5px]">
                     <span className="truncate text-blue">{plate.caption}</span>
                     <span className="shrink-0 text-berry">{plate.tag}</span>

@@ -1,8 +1,10 @@
-const BLUE = "#1e3fff";
-const INK = "#11164d";
-const PAPER = "#fff6e8";
-const PINK = "#ff3ea5";
-const SUN = "#ffd12a";
+const BLUE = "var(--color-blue)";
+const INK = "var(--color-ink)";
+const PAPER = "var(--color-paper)";
+const PINK = "var(--color-pink)";
+const SUN = "var(--color-sun)";
+const ON_INK = "#11164d";
+const PRINT_BLUE = "#1e3fff";
 
 export function OnionDiagram() {
     return (
@@ -12,11 +14,11 @@ export function OnionDiagram() {
             role="img"
             aria-label="Language pipeline: S-expression source, ANTLR4 grammar, parse tree, modular visitor evaluation with lexical scope, lambda closures and optional static types, then a REPL and CLI with AST export. Verified by 41 test programs."
         >
-            <rect x="24" y="38" width="156" height="94" fill={PINK} stroke={BLUE} strokeWidth="3" />
-            <text x="102" y="80" textAnchor="middle" className="font-display" fontSize="28" fill={INK}>
+            <rect x="24" y="38" width="156" height="94" fill={PINK} stroke={PRINT_BLUE} strokeWidth="3" />
+            <text x="102" y="80" textAnchor="middle" className="font-display" fontSize="28" fill={ON_INK}>
                 SOURCE
             </text>
-            <text x="102" y="108" textAnchor="middle" className="font-mono" fontWeight="700" fontSize="13" fill={INK}>
+            <text x="102" y="108" textAnchor="middle" className="font-mono" fontWeight="700" fontSize="13" fill={ON_INK}>
                 S-EXPRESSIONS
             </text>
 
@@ -32,11 +34,11 @@ export function OnionDiagram() {
 
             <path d="M384 84 H414 M405 76 L414 84 L405 92" stroke={BLUE} strokeWidth="4" fill="none" />
 
-            <rect x="420" y="38" width="156" height="94" fill={SUN} stroke={BLUE} strokeWidth="3" />
-            <text x="498" y="78" textAnchor="middle" className="font-display" fontSize="25" fill={INK}>
+            <rect x="420" y="38" width="156" height="94" fill={SUN} stroke={PRINT_BLUE} strokeWidth="3" />
+            <text x="498" y="78" textAnchor="middle" className="font-display" fontSize="25" fill={ON_INK}>
                 PARSE TREE
             </text>
-            <text x="498" y="106" textAnchor="middle" className="font-mono" fontWeight="700" fontSize="13" fill={INK}>
+            <text x="498" y="106" textAnchor="middle" className="font-mono" fontWeight="700" fontSize="13" fill={ON_INK}>
                 MODULAR VISITORS
             </text>
 
@@ -53,11 +55,11 @@ export function OnionDiagram() {
 
             <path d="M374 220 H394 M386 212 L394 220 L386 228" stroke={BLUE} strokeWidth="4" fill="none" />
 
-            <rect x="400" y="174" width="176" height="92" fill={PINK} stroke={BLUE} strokeWidth="3" />
-            <text x="488" y="212" textAnchor="middle" className="font-display" fontSize="28" fill={INK}>
+            <rect x="400" y="174" width="176" height="92" fill={PINK} stroke={PRINT_BLUE} strokeWidth="3" />
+            <text x="488" y="212" textAnchor="middle" className="font-display" fontSize="28" fill={ON_INK}>
                 REPL + CLI
             </text>
-            <text x="488" y="238" textAnchor="middle" className="font-mono" fontWeight="700" fontSize="14" fill={INK}>
+            <text x="488" y="238" textAnchor="middle" className="font-mono" fontWeight="700" fontSize="14" fill={ON_INK}>
                 AST EXPORT
             </text>
 
@@ -76,11 +78,11 @@ export function UnmixerDiagram() {
             role="img"
             aria-label="Color math flow: the live app default color #83c5e6 is converted into D65 CIELAB, measured with CIE76 Delta-E, then optimized by SciPy SLSQP to find subtractive CMY watercolor mixing ratios."
         >
-            <rect x="24" y="36" width="150" height="114" fill="#83c5e6" stroke={BLUE} strokeWidth="4" />
-            <text x="99" y="94" textAnchor="middle" className="font-display" fontSize="27" fill={INK}>
+            <rect x="24" y="36" width="150" height="114" fill="#83c5e6" stroke={PRINT_BLUE} strokeWidth="4" />
+            <text x="99" y="94" textAnchor="middle" className="font-display" fontSize="27" fill={ON_INK}>
                 #83c5e6
             </text>
-            <text x="99" y="124" textAnchor="middle" className="font-mono" fontWeight="700" fontSize="13" fill={INK}>
+            <text x="99" y="124" textAnchor="middle" className="font-mono" fontWeight="700" fontSize="13" fill={ON_INK}>
                 TARGET HEX
             </text>
 
@@ -96,19 +98,19 @@ export function UnmixerDiagram() {
 
             <path d="M370 93 H400 M391 85 L400 93 L391 101" stroke={BLUE} strokeWidth="4" fill="none" />
 
-            <rect x="406" y="36" width="170" height="114" fill={SUN} stroke={BLUE} strokeWidth="3" />
-            <text x="491" y="80" textAnchor="middle" className="font-display" fontSize="32" fill={INK}>
+            <rect x="406" y="36" width="170" height="114" fill={SUN} stroke={PRINT_BLUE} strokeWidth="3" />
+            <text x="491" y="80" textAnchor="middle" className="font-display" fontSize="32" fill={ON_INK}>
                 CIE76
             </text>
-            <text x="491" y="112" textAnchor="middle" className="font-display" fontSize="24" fill={INK}>
+            <text x="491" y="112" textAnchor="middle" className="font-display" fontSize="24" fill={ON_INK}>
                 DELTA-E
             </text>
 
-            <rect x="24" y="178" width="330" height="88" fill={PINK} stroke={BLUE} strokeWidth="3" />
-            <text x="189" y="215" textAnchor="middle" className="font-display" fontSize="25" fill={INK}>
+            <rect x="24" y="178" width="330" height="88" fill={PINK} stroke={PRINT_BLUE} strokeWidth="3" />
+            <text x="189" y="215" textAnchor="middle" className="font-display" fontSize="25" fill={ON_INK}>
                 SLSQP CONSTRAINED
             </text>
-            <text x="189" y="244" textAnchor="middle" className="font-display" fontSize="25" fill={INK}>
+            <text x="189" y="244" textAnchor="middle" className="font-display" fontSize="25" fill={ON_INK}>
                 OPTIMIZER
             </text>
 
