@@ -35,7 +35,7 @@ export function CoverPlate({
     return (
         <figure
             key={project._id}
-            className="plate-fresh relative mx-auto w-full max-w-[600px] rotate-[-1.2deg] xl:mx-0"
+            className="plate-fresh relative mx-auto w-full max-w-150 rotate-[-1.2deg] xl:mx-0"
         >
             <div
                 aria-hidden="true"
@@ -46,12 +46,12 @@ export function CoverPlate({
                 className="plate-layer-blue absolute inset-0 bg-blue"
             />
             <div className="plate-shadow relative z-10 border-[3px] border-blue bg-paper-bright">
-                <div className="flex h-[34px] items-center justify-between gap-3 border-b-2 border-blue px-3 font-mono text-[9px] font-bold uppercase leading-none tracking-[0.06em] sm:text-[10.5px]">
+                <div className="flex h-8.5 items-center justify-between gap-3 border-b-2 border-blue px-3 font-mono text-[9px] font-bold uppercase leading-none tracking-[0.06em] sm:text-[10.5px]">
                     <span className="truncate text-blue">{plate.caption}</span>
                     <span className="shrink-0 text-berry">{plate.tag}</span>
                 </div>
                 <div
-                    className={`relative aspect-[566/308] w-full overflow-hidden ${
+                    className={`relative aspect-566/308 w-full overflow-hidden ${
                         plate.kind === "diagram"
                             ? "bg-paper-bright"
                             : plate.tone === "ink"

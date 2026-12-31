@@ -20,11 +20,11 @@ export function SkillsSection({
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 overflow-hidden"
             >
-                <div className="absolute right-[-120px] top-[20px] hidden h-[310px] w-[310px] rounded-full bg-sun lg:block" />
-                <div className="decor-slab absolute bottom-[22px] left-[17%] hidden h-[66px] w-[160px] rotate-[-6deg] bg-pink xl:block" />
+                <div className="absolute -right-30 top-5 hidden size-77.5 rounded-full bg-sun lg:block" />
+                <div className="decor-slab absolute bottom-5.5 left-[17%] hidden h-16.5 w-40 -rotate-6 bg-pink xl:block" />
             </div>
 
-            <div className="relative mx-auto w-full max-w-[1600px] px-5 py-12 sm:px-8 xl:px-0 xl:py-16">
+            <div className="relative mx-auto w-full max-w-400 px-5 py-12 sm:px-8 xl:px-0 xl:py-16">
                 <div className="xl:grid xl:grid-cols-[206px_minmax(0,1fr)_288px]">
                     <div
                         aria-hidden="true"
@@ -35,7 +35,7 @@ export function SkillsSection({
                         </p>
                     </div>
 
-                    <div className="min-w-0 xl:px-[30px]">
+                    <div className="min-w-0 xl:px-7.5">
                         <h2
                             id="skills-title"
                             className="relative z-10 max-w-[15ch] font-display text-[clamp(2.6rem,4.8vw,4.5rem)] uppercase leading-[0.9] tracking-[-0.005em] text-blue dark:text-[#dce6ff]"

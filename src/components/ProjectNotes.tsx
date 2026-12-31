@@ -27,7 +27,7 @@ export function ProjectNotes({
         <section
             id="notes"
             aria-label={`Notes for ${project.name}`}
-            className="relative flex flex-1 flex-col overflow-x-clip bg-paper px-5 pb-8 sm:px-8 xl:px-[30px] xl:pb-28"
+            className="relative flex flex-1 flex-col overflow-x-clip bg-paper px-5 pb-8 sm:px-8 xl:px-7.5 xl:pb-28"
         >
             <div className="flex items-center justify-between gap-3">
                 <p className="font-mono text-[10px] font-bold uppercase leading-none tracking-[0.06em] text-blue tabular-nums">
@@ -82,7 +82,7 @@ export function ProjectNotes({
                         </h2>
                         <dl className="mt-3.5 space-y-3 text-[13.5px] leading-[1.45]">
                             <div>
-                                <dt className="font-mono text-[9.5px] font-bold uppercase leading-none tracking-[0.1em]">
+                                <dt className="font-mono text-[9.5px] font-bold uppercase leading-none tracking-widest">
                                     Period
                                 </dt>
                                 <dd className="mt-1 font-semibold tabular-nums">
@@ -90,7 +90,7 @@ export function ProjectNotes({
                                 </dd>
                             </div>
                             <div>
-                                <dt className="font-mono text-[9.5px] font-bold uppercase leading-none tracking-[0.1em]">
+                                <dt className="font-mono text-[9.5px] font-bold uppercase leading-none tracking-widest">
                                     Domain
                                 </dt>
                                 <dd className="mt-1 font-semibold">
@@ -99,7 +99,7 @@ export function ProjectNotes({
                             </div>
                             {copy.award && (
                                 <div>
-                                    <dt className="font-mono text-[9.5px] font-bold uppercase leading-none tracking-[0.1em]">
+                                    <dt className="font-mono text-[9.5px] font-bold uppercase leading-none tracking-widest">
                                         Award
                                     </dt>
                                     <dd className="mt-1 font-semibold">
@@ -108,7 +108,7 @@ export function ProjectNotes({
                                 </div>
                             )}
                             <div>
-                                <dt className="font-mono text-[9.5px] font-bold uppercase leading-none tracking-[0.1em]">
+                                <dt className="font-mono text-[9.5px] font-bold uppercase leading-none tracking-widest">
                                     Stack
                                 </dt>
                                 <dd className="mt-1 font-semibold">
@@ -124,12 +124,12 @@ export function ProjectNotes({
                                         href={project.liveUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1.5 font-display text-[19px] uppercase leading-none text-ink underline decoration-[2.5px] decoration-blue underline-offset-[4px] hover:text-berry hover:decoration-berry"
+                                        className="inline-flex items-center gap-1.5 font-display text-[19px] uppercase leading-none text-ink underline decoration-[2.5px] decoration-blue underline-offset-4 hover:text-berry hover:decoration-berry"
                                     >
                                         Open live app
                                         <ArrowUpRight
                                             aria-hidden="true"
-                                            className="h-[17px] w-[17px]"
+                                            className="size-4.25"
                                             strokeWidth={2.75}
                                         />
                                     </a>
@@ -144,12 +144,12 @@ export function ProjectNotes({
                                 href={project.githubUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 font-display text-[19px] uppercase leading-none text-ink underline decoration-[2.5px] decoration-blue underline-offset-[4px] hover:text-berry hover:decoration-berry"
+                                className="inline-flex items-center gap-1.5 font-display text-[19px] uppercase leading-none text-ink underline decoration-[2.5px] decoration-blue underline-offset-4 hover:text-berry hover:decoration-berry"
                             >
                                 View source
                                 <ArrowUpRight
                                     aria-hidden="true"
-                                    className="h-[17px] w-[17px]"
+                                    className="size-4.25"
                                     strokeWidth={2.75}
                                 />
                             </a>

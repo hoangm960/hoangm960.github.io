@@ -10,7 +10,7 @@ export function OnionDiagram() {
     return (
         <svg
             viewBox="0 0 600 310"
-            className="h-full w-full"
+            className="size-full"
             role="img"
             aria-label="Language pipeline: S-expression source, ANTLR4 grammar, parse tree, modular visitor evaluation with lexical scope, lambda closures and optional static types, then a REPL and CLI with AST export. Verified by 41 test programs."
         >
@@ -74,7 +74,7 @@ export function UnmixerDiagram() {
     return (
         <svg
             viewBox="0 0 600 310"
-            className="h-full w-full"
+            className="size-full"
             role="img"
             aria-label="Color math flow: the live app default color #83c5e6 is converted into D65 CIELAB, measured with CIE76 Delta-E, then optimized by SciPy SLSQP to find subtractive CMY watercolor mixing ratios."
         >

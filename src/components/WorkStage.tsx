@@ -10,13 +10,13 @@ type WorkStageProps = {
 
 export function WorkStage({ project, copy }: WorkStageProps) {
     return (
-        <div className="relative flex flex-1 flex-col overflow-x-clip px-5 pb-6 sm:px-8 xl:px-[30px] xl:pb-28">
+        <div className="relative flex flex-1 flex-col overflow-x-clip px-5 pb-6 sm:px-8 xl:px-7.5 xl:pb-28">
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 overflow-hidden"
             >
-                <div className="absolute right-[-48px] top-[8px] h-[168px] w-[168px] rounded-full bg-sun sm:right-[-55px] sm:top-[10px] sm:h-[230px] sm:w-[230px] xl:right-[-70px] xl:top-[8px] xl:h-[340px] xl:w-[340px]" />
-                <div className="decor-slab absolute left-[38%] top-[120px] hidden h-[250px] w-[360px] rotate-[-9deg] bg-pink lg:block" />
+                <div className="absolute -right-12 top-2 size-42 rounded-full bg-sun sm:-right-13.75 sm:top-2.5 sm:size-57.5 xl:-right-17.5 xl:top-2 xl:size-85" />
+                <div className="decor-slab absolute left-[38%] top-30 hidden h-62.5 w-90 rotate-[-9deg] bg-pink lg:block" />
             </div>
 
             <div className="relative z-10 grid flex-1 content-start gap-6 xl:grid-cols-[minmax(0,1fr)_216px] xl:gap-x-6 xl:gap-y-0">
@@ -56,7 +56,7 @@ export function WorkStage({ project, copy }: WorkStageProps) {
                         </p>
                     </article>
 
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-0.5 py-0.5">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 p-0.5">
                         {project.liveUrl ? (
                             <>
                                 <a
@@ -69,7 +69,7 @@ export function WorkStage({ project, copy }: WorkStageProps) {
                                     Open live app
                                     <ArrowUpRight
                                         aria-hidden="true"
-                                        className="h-[19px] w-[19px] text-berry transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                                        className="size-4.75 text-berry transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                                         strokeWidth={2.75}
                                     />
                                 </a>
@@ -92,7 +92,7 @@ export function WorkStage({ project, copy }: WorkStageProps) {
                                 View source
                                 <ArrowUpRight
                                     aria-hidden="true"
-                                    className="h-[19px] w-[19px] text-berry transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                                    className="size-4.75 text-berry transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                                     strokeWidth={2.75}
                                 />
                             </a>
