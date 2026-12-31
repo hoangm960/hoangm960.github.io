@@ -34,7 +34,7 @@ export function ProjectIndex({
         <aside
             id="index"
             aria-label="Project index"
-            className="flex flex-col border-t-[3px] border-blue bg-paper px-5 pb-5 pt-6 sm:px-8 xl:sticky xl:top-0 xl:h-screen xl:overflow-y-auto xl:border-l-[3px] xl:border-t-0 xl:px-[22px] xl:pb-[18px] xl:pt-[26px]"
+            className="flex flex-col border-t-[3px] border-blue bg-paper px-5 pb-5 pt-6 sm:px-8 xl:sticky xl:top-0 xl:h-screen xl:overflow-y-auto xl:border-l-[3px] xl:border-t-0 xl:px-5.5 xl:pb-4.5 xl:pt-6.5"
         >
             <h2 className="font-display text-[46px] uppercase leading-[0.9] tracking-[0.01em] text-pink">
                 The Work
@@ -98,13 +98,13 @@ export function ProjectIndex({
                                         isSelected ? "true" : undefined
                                     }
                                     onClick={() => onSelectProject(project._id)}
-                                    className={`-mx-2 flex w-[calc(100%+16px)] items-baseline gap-2.5 px-2 py-[7px] text-left font-display text-[17px] uppercase leading-none tracking-[0.015em] transition-colors ${
+                                    className={`-mx-2 flex w-[calc(100%+16px)] items-baseline gap-2.5 px-2 py-1.75 text-left font-display text-[17px] uppercase leading-none tracking-[0.015em] transition-colors ${
                                         isSelected
                                             ? "print-surface border-b-[1.5px] border-pink bg-sun text-ink"
                                             : "text-blue hover:bg-wash/60"
                                     }`}
                                 >
-                                    <span className="w-[22px] shrink-0 font-mono text-[10px] font-bold tabular-nums text-berry">
+                                    <span className="w-5.5 shrink-0 font-mono text-[10px] font-bold tabular-nums text-berry">
                                         {String(number + 1).padStart(2, "0")}
                                     </span>
                                     <span className="min-w-0 flex-1">
@@ -129,8 +129,8 @@ export function ProjectIndex({
                         : `0 / ${projects.length}`}
                 </span>
                 <span className="inline-flex shrink-0 items-center gap-1 text-berry">
-                    <ArrowUp aria-hidden="true" className="h-3 w-3" strokeWidth={2.75} />
-                    <ArrowDown aria-hidden="true" className="h-3 w-3" strokeWidth={2.75} />
+                    <ArrowUp aria-hidden="true" className="size-3" strokeWidth={2.75} />
+                    <ArrowDown aria-hidden="true" className="size-3" strokeWidth={2.75} />
                     <span className="sr-only">Use up and down arrow keys to browse projects</span>
                     <span aria-hidden="true">Browse</span>
                 </span>
@@ -141,7 +141,7 @@ export function ProjectIndex({
                 className="mt-2 inline-flex items-center justify-between border-b-[1.5px] border-blue pb-1 font-mono text-[10px] font-bold uppercase leading-none tracking-[0.05em] text-blue hover:border-berry hover:text-berry"
             >
                 Scroll for skills
-                <ArrowDown aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={2.75} />
+                <ArrowDown aria-hidden="true" className="size-3.5" strokeWidth={2.75} />
             </a>
         </aside>
     );

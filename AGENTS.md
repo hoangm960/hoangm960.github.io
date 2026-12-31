@@ -15,7 +15,8 @@
 ## Commands and deployment
 
 - Use npm; CI uses `npm ci` (ignore `bun.lock`).
-- `npm run dev`, `npm run lint`, `npm run build`.
+- `npm run dev`, `npm run lint`, `npm run lint:fix`, `npm run build`.
+- Run `npm run lint:fix` after styling changes to canonicalize Tailwind classes (e.g. `max-w-[1440px]` → `max-w-360`). Keep arbitrary values only when no equivalent token exists.
 - No test suite or standalone typecheck script exists. Verify changes with `npm run lint && npm run build`; the static site builds to `out/`.
 - Pushing to the `production` branch deploys to GitHub Pages via `.github/workflows/deploy.yml`.
 
@@ -30,4 +31,4 @@
 - Domain filters are inferred from `techStack`/description in `getProjectDomain()` (`src/lib/work.ts`), not stored explicitly. Editing a stack string can reclassify a project.
 - Use only real captures, photos, or clearly labelled factual diagrams. Do not invent screenshots, metrics, logos, clients, or testimonials.
 - Contact is clipboard-copy plus mailto and social links, not a form. Do not render `personalInfo.phone`.
-- Preserve the visual system: lucide-react icons only, Berry rather than pink for small text, visible focus styles, and reduced-motion support.
+- Preserve the visual system: lucide-react for UI icons, simple-icons for brand marks, Berry rather than pink for small text, visible focus styles, and reduced-motion support.

@@ -10,7 +10,7 @@ export function EmailDiagram() {
     return (
         <svg
             viewBox="0 0 600 310"
-            className="h-full w-full"
+            className="size-full"
             role="img"
             aria-label="Three-service map: React SPA, FastAPI backend, and LangGraph agent server, with two WebSocket streams and a human approval gate."
         >
@@ -76,7 +76,7 @@ export function SnuggleDiagram() {
     return (
         <svg
             viewBox="0 0 600 310"
-            className="h-full w-full"
+            className="size-full"
             role="img"
             aria-label="Adoption pipeline: eKYC identity check, 6-digit OTP email validation, RBAC admin review, then a PDFKit contract with dual-party e-signatures. Backed by 14 Firestore collections and Socket.io chat."
         >

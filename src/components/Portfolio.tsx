@@ -8,11 +8,7 @@ import type {
     SkillCategory,
     SocialLink,
 } from "@/lib/data";
-import {
-    getProjectDomain,
-    workCopy,
-    type DomainFilter,
-} from "@/lib/work";
+import { getProjectDomain, workCopy, type DomainFilter } from "@/lib/work";
 import { StageHeader } from "@/components/StageHeader";
 import { WorkStage } from "@/components/WorkStage";
 import { ProjectIndex } from "@/components/ProjectIndex";
@@ -48,8 +44,7 @@ export function Portfolio({
         () =>
             projects.filter(
                 (project) =>
-                    domain === "all" ||
-                    getProjectDomain(project) === domain,
+                    domain === "all" || getProjectDomain(project) === domain,
             ),
         [domain, projects],
     );
@@ -158,15 +153,11 @@ export function Portfolio({
             const nextIndex =
                 currentIndex === -1
                     ? 0
-                    : (currentIndex +
-                          direction +
-                          filteredProjects.length) %
+                    : (currentIndex + direction + filteredProjects.length) %
                       filteredProjects.length;
             const nextProject = filteredProjects[nextIndex];
             const active = document.activeElement as HTMLElement | null;
-            const fromRow = Boolean(
-                active?.hasAttribute("data-project-row"),
-            );
+            const fromRow = Boolean(active?.hasAttribute("data-project-row"));
             setSelectedId(nextProject._id);
 
             if (notesOpen && nextProject._id !== selectedProjectId) {
@@ -230,11 +221,11 @@ export function Portfolio({
             </a>
 
             <p role="status" aria-live="polite" className="sr-only">
-                Selected project: {selectedProject.name}.{" "}
-                {selectedCopy.subline}.
+                Selected project: {selectedProject.name}. {selectedCopy.subline}
+                .
             </p>
 
-            <div className="mx-auto w-full max-w-[1600px] xl:grid xl:min-h-screen xl:grid-cols-[206px_minmax(0,1fr)_288px]">
+            <div className="mx-auto w-full max-w-400 xl:grid xl:min-h-screen xl:grid-cols-[206px_minmax(0,1fr)_288px]">
                 <header className="border-b-[3px] border-blue xl:hidden">
                     <div className="flex items-center justify-between gap-3 px-5 py-3 sm:px-8">
                         <a
@@ -276,7 +267,7 @@ export function Portfolio({
 
                 <aside
                     aria-label="About and navigation"
-                    className="hidden xl:sticky xl:top-0 xl:flex xl:h-screen xl:flex-col xl:border-r-[3px] xl:border-blue xl:px-[22px] xl:py-7"
+                    className="hidden xl:sticky xl:top-0 xl:flex xl:h-screen xl:flex-col xl:border-r-[3px] xl:border-blue xl:px-5.5 xl:py-7"
                 >
                     <a
                         href="#work"
@@ -306,7 +297,7 @@ export function Portfolio({
                             Work
                             <ArrowUpRight
                                 aria-hidden="true"
-                                className="h-[19px] w-[19px] text-berry"
+                                className="size-4.75 text-berry"
                                 strokeWidth={2.5}
                             />
                         </a>
@@ -320,9 +311,9 @@ export function Portfolio({
 
                     <div className="mt-8 flex items-center justify-between gap-2">
                         <div aria-hidden="true" className="flex gap-2">
-                            <span className="block h-3 w-3 rounded-full bg-pink" />
-                            <span className="block h-3 w-3 rounded-full bg-blue" />
-                            <span className="block h-3 w-3 rounded-full bg-sun" />
+                            <span className="block size-3 rounded-full bg-pink" />
+                            <span className="block size-3 rounded-full bg-blue" />
+                            <span className="block size-3 rounded-full bg-sun" />
                         </div>
                         <ThemeToggle />
                     </div>
@@ -342,7 +333,7 @@ export function Portfolio({
                             Say hello
                             <ArrowUpRight
                                 aria-hidden="true"
-                                className="h-5 w-5 text-blue"
+                                className="size-5 text-blue"
                                 strokeWidth={2.5}
                             />
                         </a>
@@ -433,8 +424,8 @@ export function Portfolio({
                         </div>
                     </div>
 
-                    <div className="relative z-20 mt-2 px-5 pb-6 sm:px-8 xl:absolute xl:inset-x-0 xl:bottom-0 xl:mt-0 xl:px-[30px] xl:pb-5">
-                        <p className="paper-rise rise-4 max-w-[560px] border-b-[3px] border-pink pb-1.5 font-display text-[clamp(1.05rem,1.75vw,1.35rem)] uppercase leading-[1.18] text-blue">
+                    <div className="relative z-20 mt-2 px-5 pb-6 sm:px-8 xl:absolute xl:inset-x-0 xl:bottom-0 xl:mt-0 xl:px-7.5 xl:pb-5">
+                        <p className="paper-rise rise-4 max-w-140 border-b-[3px] border-pink pb-1.5 font-display text-[clamp(1.05rem,1.75vw,1.35rem)] uppercase leading-[1.18] text-blue">
                             {personalInfo.tagline}
                         </p>
                     </div>

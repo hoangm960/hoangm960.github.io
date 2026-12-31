@@ -24,7 +24,7 @@ export function SiteFooter({
                 <div className="halftone-paper absolute inset-0 opacity-[0.11]" />
                 <div className="press-grain absolute inset-0 opacity-[0.4] mix-blend-overlay" />
             </div>
-            <div className="relative mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-5 py-8 sm:px-8 md:flex-row md:items-end md:justify-between xl:px-[64px]">
+            <div className="relative mx-auto flex w-full max-w-360 flex-col gap-6 px-5 py-8 sm:px-8 md:flex-row md:items-end md:justify-between xl:px-16">
                 <div>
                     <p className="font-display text-[32px] uppercase leading-none tracking-[0.01em]">
                         Minh Hoang
