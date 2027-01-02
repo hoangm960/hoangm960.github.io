@@ -10,6 +10,8 @@ type StageHeaderProps = {
     onOpenNotes: () => void;
     onCloseNotes: () => void;
     actionButtonRef: RefObject<HTMLButtonElement | null>;
+    /** Must match the id of the flip stage's back face. */
+    controlsId: string;
 };
 
 export function StageHeader({
@@ -19,6 +21,7 @@ export function StageHeader({
     onOpenNotes,
     onCloseNotes,
     actionButtonRef,
+    controlsId,
 }: StageHeaderProps) {
     const length = copy.shortName.length;
     const titleSize =
@@ -56,7 +59,7 @@ export function StageHeader({
                     type="button"
                     onClick={notesOpen ? onCloseNotes : onOpenNotes}
                     aria-expanded={notesOpen}
-                    aria-controls="notes"
+                    aria-controls={controlsId}
                     className="group inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 border-[2.5px] border-blue bg-blue px-4 py-2.5 font-display text-[20px] uppercase leading-none tracking-[0.02em] text-paper shadow-[4px_4px_0_var(--color-pink)] transition-colors hover:bg-ink sm:min-w-47 sm:w-auto"
                 >
                     {notesOpen ? (

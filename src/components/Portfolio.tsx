@@ -9,6 +9,7 @@ import type {
     SocialLink,
 } from "@/lib/data";
 import { getProjectDomain, workCopy, type DomainFilter } from "@/lib/work";
+import { FlipStage } from "@/components/FlipStage";
 import { StageHeader } from "@/components/StageHeader";
 import { WorkStage } from "@/components/WorkStage";
 import { ProjectIndex } from "@/components/ProjectIndex";
@@ -381,47 +382,27 @@ export function Portfolio({
                             onOpenNotes={handleOpenNotes}
                             onCloseNotes={handleCloseNotes}
                             actionButtonRef={stageActionRef}
+                            controlsId="notes"
                         />
 
-                        <div className="stage-scene relative flex flex-1 flex-col">
-                            <div
-                                className={`stage-card relative flex flex-1 flex-col ${
-                                    notesOpen ? "is-flipped" : ""
-                                }`}
-                            >
-                                <div
-                                    className={`stage-face stage-face-front flex flex-col ${
-                                        notesOpen
-                                            ? "pointer-events-none absolute inset-x-0 top-0"
-                                            : "relative flex-1"
-                                    }`}
-                                    aria-hidden={notesOpen}
-                                    inert={notesOpen}
-                                >
-                                    <WorkStage
-                                        project={selectedProject}
-                                        copy={selectedCopy}
-                                    />
-                                </div>
-
-                                <div
-                                    className={`stage-face stage-face-back flex flex-col ${
-                                        notesOpen
-                                            ? "relative flex-1"
-                                            : "pointer-events-none absolute inset-x-0 top-0"
-                                    }`}
-                                    aria-hidden={!notesOpen}
-                                    inert={!notesOpen}
-                                >
-                                    <ProjectNotes
-                                        project={selectedProject}
-                                        copy={selectedCopy}
-                                        index={selectedIndex}
-                                        total={projects.length}
-                                    />
-                                </div>
-                            </div>
-                        </div>
+                        <FlipStage
+                            flipped={notesOpen}
+                            id="notes"
+                            front={
+                                <WorkStage
+                                    project={selectedProject}
+                                    copy={selectedCopy}
+                                />
+                            }
+                            back={
+                                <ProjectNotes
+                                    project={selectedProject}
+                                    copy={selectedCopy}
+                                    index={selectedIndex}
+                                    total={projects.length}
+                                />
+                            }
+                        />
                     </div>
 
                     <div className="relative z-20 mt-2 px-5 pb-6 sm:px-8 xl:absolute xl:inset-x-0 xl:bottom-0 xl:mt-0 xl:px-7.5 xl:pb-5">

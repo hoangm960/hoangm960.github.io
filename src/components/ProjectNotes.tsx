@@ -25,7 +25,6 @@ export function ProjectNotes({
 
     return (
         <section
-            id="notes"
             aria-label={`Notes for ${project.name}`}
             className="relative flex flex-1 flex-col overflow-x-clip bg-paper px-5 pb-8 sm:px-8 xl:px-7.5 xl:pb-28"
         >
