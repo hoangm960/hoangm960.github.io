@@ -4,7 +4,7 @@
 
 - Single-page portfolio: Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4.
 - Static export only (`output: "export"`, unoptimized images). No backend, database, or CMS; keep new features client-side and static-export compatible.
-- `README.md` is stale: it still references Sanity, `studio-portfolio`, and backend services that do not exist.
+- `.env.local` contains leftover `NEXT_PUBLIC_FIREBASE_*` keys, but nothing in `src/` reads `process.env`; Firebase appears only in project copy. Do not wire up a Firebase backend.
 
 ## Content and design sources
 
@@ -22,8 +22,8 @@
 
 ## Workflow
 
-- Create a separate git worktree for each feature or bug fix; do not work directly on the checked-out branch.
-- When `graphify-out/` exists, consult the knowledge graph before broad repository searches. It is local and gitignored, so do not assume it exists in fresh clones.
+- Use a separate git worktree for larger features or fixes; small changes can be made directly on the current branch.
+- `graphify-out/` and `.impeccable/` are local, gitignored tool artifacts; do not assume they exist in fresh clones. When `graphify-out/` exists, consult the knowledge graph before broad repository searches.
 
 ## Invariants to preserve
 
@@ -31,4 +31,4 @@
 - Domain filters are inferred from `techStack`/description in `getProjectDomain()` (`src/lib/work.ts`), not stored explicitly. Editing a stack string can reclassify a project.
 - Use only real captures, photos, or clearly labelled factual diagrams. Do not invent screenshots, metrics, logos, clients, or testimonials.
 - Contact is clipboard-copy plus mailto and social links, not a form. Do not render `personalInfo.phone`.
-- Preserve the visual system: lucide-react for UI icons, simple-icons for brand marks, Berry rather than pink for small text, visible focus styles, and reduced-motion support.
+- Preserve the visual system: lucide-react for UI icons, simple-icons for brand marks (ESLint `no-restricted-imports` errors on lucide brand icons like `Github`, `Twitter`), Berry rather than pink for small text, visible focus styles, and reduced-motion support.
